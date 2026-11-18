@@ -62,6 +62,15 @@ BANDIT_ADMIN_HOLDOUT_SHARE_MAX = 0.002
 # -(exp_id * 1000 + launch_number), so bandit ids live in their own range below it.
 BANDIT_OUTPUT_EXP_ID_BASE = -1_000_000_000
 
+# UG app (iOS / Android) aix pools: the slug prefix names the platform; such a
+# slug is read from ug_rt_events_app under its own app bandit client. Every
+# other slug (including ug_mobweb_bss_ios / _android) is a web pool.
+APP_BANDIT_SLUG_PREFIX = "ug_app_"
+APP_BANDIT_SLUG_CLIENTS: dict[str, str] = {
+    "ug_app_ios_": "UGT_IOS BANDIT",
+    "ug_app_android_": "UGT_ANDROID BANDIT",
+}
+
 BANDIT_EXPERIMENTS_TABLE = "ug_exp_bandit_experiments"
 BANDIT_ARMS_TABLE = "ug_exp_bandit_arms"
 BANDIT_RECONCILIATION_TABLE = "ug_exp_bandit_reconciliation"
@@ -88,6 +97,31 @@ def is_bandit_experiment_id(value: object) -> bool:
     if text.lstrip("-").isdigit():
         return False
     return True
+
+
+def bandit_client_for_slug(slug: str) -> str:
+    """Return the bandit client of an aix slug from its prefix (no query).
+
+    ``ug_app_ios_*`` -> ``UGT_IOS BANDIT``, ``ug_app_android_*`` ->
+    ``UGT_ANDROID BANDIT``, any slug not starting with ``ug_app_`` ->
+    ``UG_WEB BANDIT``. Leading/trailing whitespace is stripped; the prefix match
+    is case-sensitive. An ``ug_app_`` slug with another platform part, or a
+    non-text slug, raises ``ValueError``.
+    """
+    from .repository import UG_WEB_BANDIT_CLIENT
+
+    if not isinstance(slug, str):
+        raise ValueError(f"Bandit slug must be text, got {slug!r}")
+    text = slug.strip()
+    for prefix, client in APP_BANDIT_SLUG_CLIENTS.items():
+        if text.startswith(prefix):
+            return client
+    if text.startswith(APP_BANDIT_SLUG_PREFIX):
+        raise ValueError(
+            f"Unknown UG app bandit platform in slug {text!r}: "
+            "expected prefix 'ug_app_ios_' or 'ug_app_android_'"
+        )
+    return UG_WEB_BANDIT_CLIENT
 
 
 def _lifecycle_table(table_name: str, *, config: ExperimentCalculatorConfig) -> str:
@@ -326,16 +360,20 @@ def get_bandit_experiment(aix_experiment_id: str, *, config: Optional[Experiment
     The window comes from the slug's own participate events; there is no admin
     registry row, no launch history and no clients configuration for a bandit.
     """
-    from .repository import get_query, UG_WEB_BANDIT_CLIENT, _identifier_part
+    from .repository import render_bandit_query, _identifier_part
 
     cfg = get_config(config)
     slug = str(aix_experiment_id).strip()
     if not is_bandit_experiment_id(slug):
         raise ValueError(f"{aix_experiment_id!r} is not a bandit experiment slug")
+    # Routed before any query or registry write: an unknown ug_app_ platform
+    # fails here.
+    client = bandit_client_for_slug(slug)
 
     window_df = execute_sql(
-        get_query(
+        render_bandit_query(
             "bandit_experiment_window",
+            client,
             params={
                 "events_start_date": cfg.bandit_events_start_date.strftime("%Y-%m-%d"),
                 "entry_event": BANDIT_ENTRY_EVENT,
@@ -387,7 +425,7 @@ def get_bandit_experiment(aix_experiment_id: str, *, config: Optional[Experiment
         "variations": int(window_df["arms_cnt"].iloc[0] or 0),
         "experiment_event_start": BANDIT_ENTRY_EVENT,
         "configuration": "",
-        "clients_list": [UG_WEB_BANDIT_CLIENT],
+        "clients_list": [client],
         "clients_options": "",
         "name": slug,
         "project": "",
@@ -427,12 +465,16 @@ def get_bandit_arm_variation_map(aix_experiment_id: str, *, config: Optional[Exp
 
 
 def discover_bandit_arms(exp_info: dict, *, config: Optional[ExperimentCalculatorConfig] = None) -> pd.DataFrame:
-    from .repository import get_query
+    from .repository import render_bandit_query
 
     cfg = get_config(config)
+    # The client comes from the slug, not exp_info["clients_list"]: exp_info
+    # built by scripts may carry a stale label.
+    client = bandit_client_for_slug(str(exp_info["aix_experiment_id"]))
     return execute_sql(
-        get_query(
+        render_bandit_query(
             "bandit_arm_discovery",
+            client,
             params={
                 "entry_event": BANDIT_ENTRY_EVENT,
                 "aix_experiment_id_sql": _clickhouse_string_literal(str(exp_info["aix_experiment_id"])),
@@ -1059,10 +1101,11 @@ def resolve_bandit_admin_experiment(
     events (full coverage + depleted holdout, window overlap as tie-breaker).
     A successful resolution is cached in the registry.
     """
-    from .repository import get_query
+    from .repository import render_bandit_query
 
     cfg = get_config(config)
     slug = str(exp_info["aix_experiment_id"])
+    client = bandit_client_for_slug(slug)
     full_table_name = _ensure_bandit_experiments_table(config=cfg)
 
     registry_row = get_bandit_registry_row(slug, config=cfg)
@@ -1074,8 +1117,9 @@ def resolve_bandit_admin_experiment(
 
     if admin_exp_id is None:
         candidates_df = execute_sql(
-            get_query(
+            render_bandit_query(
                 "bandit_admin_wrapper_candidates",
+                client,
                 params={
                     "entry_event": BANDIT_ENTRY_EVENT,
                     "aix_experiment_id_sql": _clickhouse_string_literal(slug),

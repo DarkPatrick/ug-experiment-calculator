@@ -687,16 +687,18 @@ mobweb_app_tab_view_600s_events_cnt:
   - table_position: 62
 
 # --- Bandit (aix) cohort stats ----------------------------------------------
-# Only for the bandit cohort (client "UG_WEB BANDIT"). `participants` is the
-# bandit denominator population: distinct users on
-# 'Bandit Experiment User Participate', attributed to their first-touch arm.
+# Only for the bandit cohorts (client "UG_WEB BANDIT"; the app pools
+# "UGT_IOS BANDIT" / "UGT_ANDROID BANDIT" get `participants` and the two banner
+# stats only). `participants` is the bandit denominator population: distinct
+# users on 'Bandit Experiment User Participate', attributed to their
+# first-touch arm.
 
 participants:
   - domain: "monetization"
   - subdomain: "bandit_funnel"
   - type: int
   - display_name: "Participants"
-  - sources: ["UG_WEB BANDIT"]
+  - sources: ["UG_WEB BANDIT", "UGT_IOS BANDIT", "UGT_ANDROID BANDIT"]
   - platforms: ["all"]
   - description: "distinct users on 'Bandit Experiment User Participate', first-touch attributed to the arm"
   - table_position: 101
@@ -706,9 +708,9 @@ banner_view_user_cnt:
   - subdomain: "bandit_funnel"
   - type: int
   - display_name: "Banner Viewers"
-  - sources: ["UG_WEB BANDIT"]
+  - sources: ["UG_WEB BANDIT", "UGT_IOS BANDIT", "UGT_ANDROID BANDIT"]
   - platforms: ["all"]
-  - description: "distinct participants with a Permanent Banner View event"
+  - description: "distinct participants with a banner view event: Permanent Banner View on web, Sale Banner View in the app"
   - table_position: 102
 
 banner_click_user_cnt:
@@ -716,9 +718,9 @@ banner_click_user_cnt:
   - subdomain: "bandit_funnel"
   - type: int
   - display_name: "Banner Clickers"
-  - sources: ["UG_WEB BANDIT"]
+  - sources: ["UG_WEB BANDIT", "UGT_IOS BANDIT", "UGT_ANDROID BANDIT"]
   - platforms: ["all"]
-  - description: "distinct participants with a Permanent Banner Click event (the bandit's OEC)"
+  - description: "distinct participants with a banner click event (the bandit's OEC): Permanent Banner Click on web, Sale Banner Click in the app"
   - table_position: 103
 
 banner_close_user_cnt:

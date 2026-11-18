@@ -349,7 +349,7 @@ class DispatchTest(unittest.TestCase):
         self.assertIs(get_crm_after_split_post_analysis_code, crm_report.get_crm_after_split_post_analysis_code)
         self.assertIn("get_crm_after_split_post_analysis_code", ug_experiment_calculator.__all__)
         pyproject = (Path(__file__).resolve().parents[1] / "pyproject.toml").read_text(encoding="utf-8")
-        self.assertIn('version = "0.23.0"', pyproject)
+        self.assertIn('version = "0.24.0"', pyproject)
 
 
 class EmptyFrameTest(unittest.TestCase):

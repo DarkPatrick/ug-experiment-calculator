@@ -348,7 +348,7 @@ def get_bandit_experiment_confluence_report_code(
     reconciliation.
     """
     from .bandit import get_bandit_arm_registry, get_bandit_reconciliation, resolve_bandit_admin_experiment
-    from .repository import UG_WEB_BANDIT_CLIENT, get_experiment, experiment_output_exp_id
+    from .repository import get_experiment, experiment_output_exp_id
 
     cfg = config or ExperimentCalculatorConfig.from_env()
     exp_info = get_experiment(bandit_exp_id, config=cfg)
@@ -364,7 +364,7 @@ def get_bandit_experiment_confluence_report_code(
     reconciliation_rows = get_bandit_reconciliation(slug, config=cfg)
     stats_rows = get_experiment_stats_confluence_table_data(
         output_exp_id,
-        clients=[UG_WEB_BANDIT_CLIENT],
+        clients=list(exp_info["clients_list"]),
         segments=[segment],
         config=cfg,
     )

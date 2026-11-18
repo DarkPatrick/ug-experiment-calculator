@@ -1024,6 +1024,38 @@ participants -> buyers, %:
   - positive: 1
   - suffix: "%"
 
+# App bandit pools (clients "UGT_IOS BANDIT" / "UGT_ANDROID BANDIT"): the Sale
+# Banner funnel per arm, from default.ug_rt_events_app. The web Permanent Banner
+# funnel above does not apply to them.
+
+participants -> sale banner view, %:
+  - domain: "monetization"
+  - subdomain: "bandit_funnel"
+  - numerator: banner_view_user_cnt
+  - denominator: participants
+  - percentage: true
+  - distribution: "bernoulli"
+  - sources: ["UGT_IOS BANDIT", "UGT_ANDROID BANDIT"]
+  - platforms: ["all"]
+  - description: "share of app bandit participants with a Sale Banner View event"
+  - table_position: 110
+  - positive: 1
+  - suffix: "%"
+
+participants -> sale banner click, %:
+  - domain: "monetization"
+  - subdomain: "bandit_funnel"
+  - numerator: banner_click_user_cnt
+  - denominator: participants
+  - percentage: true
+  - distribution: "bernoulli"
+  - sources: ["UGT_IOS BANDIT", "UGT_ANDROID BANDIT"]
+  - platforms: ["all"]
+  - description: "share of app bandit participants with a Sale Banner Click event (the app pool's OEC)"
+  - table_position: 111
+  - positive: 1
+  - suffix: "%"
+
 # --- CRM (Bloomreach) email engagement --------------------------------------
 # Only for the CRM cohort (client "UG_CRM"): one 0/1 flag per Bloomreach
 # recipient of the campaign within the attribution window after 'AB Test Start'.

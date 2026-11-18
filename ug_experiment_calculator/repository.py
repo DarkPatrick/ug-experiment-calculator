@@ -55,6 +55,24 @@ UG_WEB_MOBWEB_CLIENT = "UG_WEB MOBWEB"
 # platforms, cohort entry 'Bandit Experiment User Participate', groups are arms.
 UG_WEB_BANDIT_CLIENT = "UG_WEB BANDIT"
 UG_WEB_CALCULATION_CLIENTS = {UG_WEB_DESKTOP_CLIENT, UG_WEB_MOBWEB_CLIENT, UG_WEB_BANDIT_CLIENT}
+# Calculation clients of a UG app (aix) bandit pool: one per platform, read from
+# ug_rt_events_app on that platform's source only, never pooled with web or with
+# the other platform. Each maps onto its app client for the metric gates.
+UGT_IOS_BANDIT_CLIENT = "UGT_IOS BANDIT"
+UGT_ANDROID_BANDIT_CLIENT = "UGT_ANDROID BANDIT"
+APP_BANDIT_BASE_CLIENTS: dict[str, str] = {
+    UGT_IOS_BANDIT_CLIENT: "UGT_IOS",
+    UGT_ANDROID_BANDIT_CLIENT: "UGT_ANDROID",
+}
+BANDIT_CLIENTS: frozenset[str] = frozenset({UG_WEB_BANDIT_CLIENT, *APP_BANDIT_BASE_CLIENTS})
+# Bandit templates; an app bandit client renders the `<name>_app` twin.
+BANDIT_QUERY_NAMES: tuple[str, ...] = (
+    "bandit_experiment_window",
+    "bandit_arm_discovery",
+    "bandit_admin_wrapper_candidates",
+    "exp_raw_data_bandit",
+    "bandit_funnel_metrics",
+)
 
 BANDIT_EXP_USERS_EXTRA_COLUMNS = ("arm", "is_arm_switcher")
 
@@ -71,6 +89,29 @@ def get_query(query_name: str, params: Optional[dict] = None, *, config: Optiona
     cfg = get_config(config)
     sql_req = (cfg.queries_dir / f"{query_name}.sql").read_text(encoding="utf-8")
     return sql_req.format(**params) if params else sql_req
+
+
+def render_bandit_query(
+    base_name: str,
+    client: str,
+    params: dict,
+    *,
+    config: Optional[ExperimentCalculatorConfig] = None,
+) -> str:
+    """Render a bandit template for its bandit client.
+
+    `UG_WEB BANDIT` renders the web template as before; an app bandit client
+    renders the `<base_name>_app` twin on ug_rt_events_app. `source_sql` (the
+    quoted source client) is always set on a copy of `params`, overriding any
+    caller value; web templates do not use it, so their output is unchanged.
+    """
+    if base_name not in BANDIT_QUERY_NAMES:
+        raise ValueError(f"Unknown bandit query {base_name!r}")
+    if not is_bandit_client(client):
+        raise ValueError(f"{client!r} is not a bandit client")
+    template_name = f"{base_name}_app" if is_app_bandit_client(client) else base_name
+    render_params = dict(params) | {"source_sql": _clickhouse_string_literal(source_client_for_calculation(client))}
+    return get_query(template_name, params=render_params, config=config)
 
 
 def create_table_sql(
@@ -640,7 +681,11 @@ def is_bandit_exp_info(exp_info: dict) -> bool:
 
 
 def is_bandit_client(client: str) -> bool:
-    return str(client) == UG_WEB_BANDIT_CLIENT
+    return str(client) in BANDIT_CLIENTS
+
+
+def is_app_bandit_client(client: str) -> bool:
+    return str(client) in APP_BANDIT_BASE_CLIENTS
 
 
 def is_crm_exp_info(exp_info: dict) -> bool:
@@ -1024,6 +1069,8 @@ def _flatten_option_values(value: object) -> list[object]:
 
 
 def base_client_for_calculation(client: str) -> str:
+    if is_app_bandit_client(client):
+        return APP_BANDIT_BASE_CLIENTS[str(client)]
     return UG_WEB_CLIENT if str(client) in UG_WEB_CALCULATION_CLIENTS else str(client)
 
 
@@ -1166,6 +1213,9 @@ def is_mobweb_segment(segment: dict, clients_options: object = "", client: str =
 
 def exp_raw_data_query_name(client: str, segment: dict, *, clients_options: object = "", insert: bool = False) -> str:
     suffix = "_insert" if insert else ""
+    if is_app_bandit_client(client):
+        # App pools: the same full-window rebuild, on ug_rt_events_app.
+        return "exp_raw_data_bandit_app"
     if is_bandit_client(client):
         # The bandit cohort is rebuilt in one full-window pass, so the same
         # template serves both the schema seed and the insert.
@@ -2865,7 +2915,7 @@ def _create_bandit_experiment_users_table(
             sorting="client, segment, segment_hash, exp_start_dt",
             config=cfg,
         )
-        seed_query = get_query("exp_raw_data_bandit", params=query_params, config=cfg)
+        seed_query = render_bandit_query("exp_raw_data_bandit", client, query_params, config=cfg)
         query_part_2 = _wrap_exp_users_query(
             seed_query,
             client,
@@ -2880,7 +2930,7 @@ def _create_bandit_experiment_users_table(
     _delete_exp_users_segment(full_table_name, client, segment_name, config=cfg)
 
     query_part_1 = _exp_users_insert_prefix(full_table_name, extra_columns=BANDIT_EXP_USERS_EXTRA_COLUMNS)
-    insert_query = get_query("exp_raw_data_bandit", params=query_params, config=cfg)
+    insert_query = render_bandit_query("exp_raw_data_bandit", client, query_params, config=cfg)
     query = query_part_1 + "\n" + _wrap_exp_users_query(
         insert_query,
         client,
@@ -3446,9 +3496,10 @@ def get_bandit_funnel_metrics(
 
     cfg = get_config(config)
     arm_variation_map = get_bandit_arm_variation_map(str(exp_info["aix_experiment_id"]), config=cfg)
-    query = get_query(
+    query = render_bandit_query(
         "bandit_funnel_metrics",
-        params={
+        client,
+        {
             "exp_users_table": exp_users_table,
             "client_sql": _clickhouse_string_literal(client),
             "segment_sql": _clickhouse_string_literal(segment_name),
