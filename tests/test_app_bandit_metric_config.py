@@ -210,7 +210,7 @@ class AppBanditMetricConfigTests(unittest.TestCase):
 
     def test_c10_version_bumped(self) -> None:
         with (REPO_ROOT / "pyproject.toml").open("rb") as file:
-            self.assertEqual(tomllib.load(file)["project"]["version"], "0.24.0")
+            self.assertEqual(tomllib.load(file)["project"]["version"], "0.25.0")
 
     def test_c11_docs_mention_app_slugs(self) -> None:
         readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")

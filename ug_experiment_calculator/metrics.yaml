@@ -17,10 +17,10 @@ expected arpu, $:
   - numerator: expected_revenue
   - denominator: members
   - percentage: false
-  - variance: arpu_var
+  - variance: expected_arpu_var
   - sources: ["UG_WEB", "UG_IOS", "UG_ANDROID", "UGT_ANDROID", "UGT_IOS", "UG_CRM"]
   - platforms: ["all"]
-  - description: "average expected revenue per user with trial revenue modeled from subscription price and historical trial conversion"
+  - description: "average expected revenue per user: matured clean trials and all other purchases by fact revenue minus refunds, only pending clean trials modeled as subscription price times historical trial conversion"
   - table_position: 1
   - include_in_summary: false
   - positive: 1
