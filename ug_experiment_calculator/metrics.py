@@ -49,6 +49,11 @@ def fill_missing_variations_by_date(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
+EXPECTED_ARPU_USER_VAR_COL = "expected_arpu_user_var"
+EXPECTED_PENDING_TRIAL_VAR_SUM_COL = "expected_pending_trial_var_sum"
+EXPECTED_ARPU_VAR_COL = "expected_arpu_var"
+
+
 def calc_cumulative_aggregates(df: pd.DataFrame) -> pd.DataFrame:
     df = fill_missing_variations_by_date(df)
     df = df.copy()
@@ -68,6 +73,11 @@ def calc_cumulative_aggregates(df: pd.DataFrame) -> pd.DataFrame:
         "arppu_var": {
             "count_col": "buyer_cnt",
             "revenue_col": "revenue",
+        },
+        # Per-member variance of expected revenue: pooled with its own group means.
+        EXPECTED_ARPU_USER_VAR_COL: {
+            "count_col": "members",
+            "revenue_col": "expected_revenue",
         },
         "subscriptions_per_user_var": {
             "count_col": "members",
@@ -156,6 +166,20 @@ def calc_cumulative_aggregates(df: pd.DataFrame) -> pd.DataFrame:
     result = pd.concat(result_parts, ignore_index=True)
     result = result.sort_values(["variation", "dt"]).reset_index(drop=True)
     result["dt"] = result["dt"].dt.strftime("%Y-%m-%d")
+
+    # Variance of `expected arpu, $` (law of total variance): the pooled per-member variance of
+    # expected revenue plus the not yet realised outcome variance of pending clean trials per
+    # member. Derived after cumulation: the pending part is a plain sum and cumulates exactly,
+    # while the pooling formula is exact only for a pure sample variance.
+    if EXPECTED_ARPU_USER_VAR_COL in var_config and EXPECTED_PENDING_TRIAL_VAR_SUM_COL in result.columns:
+        members = pd.to_numeric(result["members"], errors="coerce").astype(float).fillna(0.0)
+        pending_var_sum = (
+            pd.to_numeric(result[EXPECTED_PENDING_TRIAL_VAR_SUM_COL], errors="coerce").astype(float).fillna(0.0)
+        )
+        user_var = pd.to_numeric(result[EXPECTED_ARPU_USER_VAR_COL], errors="coerce").astype(float).fillna(0.0)
+        has_members = members > 0
+        pending_var = (pending_var_sum / members.where(has_members, 1.0)).where(has_members, 0.0)
+        result[EXPECTED_ARPU_VAR_COL] = user_var + pending_var
 
     return result
 

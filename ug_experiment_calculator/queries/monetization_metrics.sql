@@ -1,4 +1,9 @@
 with
+    -- A clean trial is matured (valued by fact) once its expected first charge is older than
+    -- the cushion, and pending (valued by the conversion model) before that. Time only.
+    -- Web waits 9 days: a Braintree Charged row lands about 8 days after the charge.
+    86400 as `trial_maturity_cushion_seconds`,
+    777600 as `web_trial_maturity_cushion_seconds`,
     `exp_users` as (
         select distinct
             *,
@@ -305,7 +310,14 @@ with
                     else 1
                 end,
                 0
-            ) as `expected_trial_net_price`
+            ) as `expected_trial_net_price`,
+            toUInt8(
+                `sta`.`first_charge_expected_dt` + if(
+                    lower(`sta`.`platform`) like '%web%',
+                    `web_trial_maturity_cushion_seconds`,
+                    `trial_maturity_cushion_seconds`
+                ) > toUnixTimestamp(now())
+            ) as `is_trial_outcome_pending`
         from
             `subscription_matches` as `sta`
         left join
@@ -455,6 +467,39 @@ with
         group by
             `dt`,
             `variation`
+    ),
+    `expected_revenue_per_user` as (
+        -- One value per member: fact for every purchase except pending clean trials, the model
+        -- (price * conversion) for pending clean trials. Must stay equal, term by term, to
+        -- `expected_revenue` of the final select.
+        select
+            `dt`,
+            `variation`,
+            ifNotFinite(ifNull(varSamp(`expected_revenue_per_user_amt`), 0), 0) as `expected_revenue_per_user_var`
+        from (
+            select
+                toDate(`eut`.`exp_start_dt`) as `dt`,
+                `eut`.`variation` as `variation`,
+                `eut`.`unified_id` as `unified_id`,
+                toFloat64(
+                    coalesce(sumIf(`sta`.`revenue`, `sta`.`subscribed_dt` between `eut`.`exp_start_dt` and `eut`.`exp_start_dt` + {attribution_window_seconds} and `sta`.`charge_dt` between `sta`.`subscribed_dt` and `sta`.`first_charge_expected_dt` + 86400 and not (`sta`.`trial` > 0 and not (toDate(`sta`.`charge_dt`) = toDate(`sta`.`subscribed_dt`)) and `sta`.`is_trial2instant` = 0 and `sta`.`is_web_plan_change` = 0 and `sta`.`is_otp` = 0 and `sta`.`is_access_intro` = 0 and `sta`.`is_trial_outcome_pending` = 1)), 0)
+                        - coalesce(sumIf(`sta`.`refund_revenue`, `sta`.`subscribed_dt` between `eut`.`exp_start_dt` and `eut`.`exp_start_dt` + {attribution_window_seconds} and `sta`.`charge_dt` between `sta`.`subscribed_dt` and `sta`.`first_charge_expected_dt` + 86400 and `sta`.`refund_dt` between `sta`.`charge_dt` and `sta`.`charge_dt` + 1209600 and not (`sta`.`trial` > 0 and not (toDate(`sta`.`charge_dt`) = toDate(`sta`.`subscribed_dt`)) and `sta`.`is_trial2instant` = 0 and `sta`.`is_web_plan_change` = 0 and `sta`.`is_otp` = 0 and `sta`.`is_access_intro` = 0 and `sta`.`is_trial_outcome_pending` = 1)), 0)
+                        + coalesce(sumIf(`sta`.`expected_trial_net_price` * `sta`.`expected_trial_conversion`, `sta`.`subscribed_dt` between `eut`.`exp_start_dt` and `eut`.`exp_start_dt` + {attribution_window_seconds} and `sta`.`trial` > 0 and not (toDate(`sta`.`charge_dt`) = toDate(`sta`.`subscribed_dt`)) and `sta`.`is_trial2instant` = 0 and `sta`.`is_web_plan_change` = 0 and `sta`.`is_otp` = 0 and `sta`.`is_access_intro` = 0 and `sta`.`is_trial_outcome_pending` = 1), 0)
+                ) as `expected_revenue_per_user_amt`
+            from
+                `exp_users` as `eut`
+            left join
+                `subscription_matches_with_expected` as `sta`
+            on
+                `eut`.`unified_id` = `sta`.`exp_unified_id`
+            group by
+                `dt`,
+                `variation`,
+                `unified_id`
+        )
+        group by
+            `dt`,
+            `variation`
     )
 
 select
@@ -509,9 +554,11 @@ select
     uniqExactIf((`sta`.`subscription_id`, `sta`.`product_id`, toDate(`sta`.`subscribed_dt`)), `sta`.`subscribed_dt` between `eut`.`exp_start_dt` and `eut`.`exp_start_dt` + {attribution_window_seconds} and `sta`.`charge_dt` between `sta`.`subscribed_dt` and `sta`.`first_charge_expected_dt` + 86400 and `sta`.`is_otp` = 0 and `sta`.`charge_dt` > toUnixTimestamp(now()) - 1209600) as `pending_14d_charge_cnt`,
     coalesce(sumIf(`sta`.`revenue`, `sta`.`subscribed_dt` between `eut`.`exp_start_dt` and `eut`.`exp_start_dt` + {attribution_window_seconds} and `sta`.`charge_dt` between `sta`.`subscribed_dt` and `sta`.`first_charge_expected_dt` + 86400), 0)
         - coalesce(sumIf(`sta`.`refund_revenue`, `sta`.`subscribed_dt` between `eut`.`exp_start_dt` and `eut`.`exp_start_dt` + {attribution_window_seconds} and `sta`.`charge_dt` between `sta`.`subscribed_dt` and `sta`.`first_charge_expected_dt` + 86400 and `sta`.`refund_dt` between `sta`.`charge_dt` and `sta`.`charge_dt` + 1209600), 0) as `revenue`,
-    coalesce(sumIf(`sta`.`revenue`, `sta`.`subscribed_dt` between `eut`.`exp_start_dt` and `eut`.`exp_start_dt` + {attribution_window_seconds} and `sta`.`charge_dt` between `sta`.`subscribed_dt` and `sta`.`first_charge_expected_dt` + 86400 and not (`sta`.`trial` > 0 and not (toDate(`sta`.`charge_dt`) = toDate(`sta`.`subscribed_dt`)) and `sta`.`is_trial2instant` = 0 and `sta`.`is_web_plan_change` = 0 and `sta`.`is_otp` = 0 and `sta`.`is_access_intro` = 0)), 0)
-        - coalesce(sumIf(`sta`.`refund_revenue`, `sta`.`subscribed_dt` between `eut`.`exp_start_dt` and `eut`.`exp_start_dt` + {attribution_window_seconds} and `sta`.`charge_dt` between `sta`.`subscribed_dt` and `sta`.`first_charge_expected_dt` + 86400 and `sta`.`refund_dt` between `sta`.`charge_dt` and `sta`.`charge_dt` + 1209600 and not (`sta`.`trial` > 0 and not (toDate(`sta`.`charge_dt`) = toDate(`sta`.`subscribed_dt`)) and `sta`.`is_trial2instant` = 0 and `sta`.`is_web_plan_change` = 0 and `sta`.`is_otp` = 0 and `sta`.`is_access_intro` = 0)), 0)
-        + coalesce(sumIf(`sta`.`expected_trial_net_price` * `sta`.`expected_trial_conversion`, `sta`.`subscribed_dt` between `eut`.`exp_start_dt` and `eut`.`exp_start_dt` + {attribution_window_seconds} and `sta`.`trial` > 0 and not (toDate(`sta`.`charge_dt`) = toDate(`sta`.`subscribed_dt`)) and `sta`.`is_trial2instant` = 0 and `sta`.`is_web_plan_change` = 0 and `sta`.`is_otp` = 0 and `sta`.`is_access_intro` = 0), 0) as `expected_revenue`,
+    coalesce(sumIf(`sta`.`revenue`, `sta`.`subscribed_dt` between `eut`.`exp_start_dt` and `eut`.`exp_start_dt` + {attribution_window_seconds} and `sta`.`charge_dt` between `sta`.`subscribed_dt` and `sta`.`first_charge_expected_dt` + 86400 and not (`sta`.`trial` > 0 and not (toDate(`sta`.`charge_dt`) = toDate(`sta`.`subscribed_dt`)) and `sta`.`is_trial2instant` = 0 and `sta`.`is_web_plan_change` = 0 and `sta`.`is_otp` = 0 and `sta`.`is_access_intro` = 0 and `sta`.`is_trial_outcome_pending` = 1)), 0)
+        - coalesce(sumIf(`sta`.`refund_revenue`, `sta`.`subscribed_dt` between `eut`.`exp_start_dt` and `eut`.`exp_start_dt` + {attribution_window_seconds} and `sta`.`charge_dt` between `sta`.`subscribed_dt` and `sta`.`first_charge_expected_dt` + 86400 and `sta`.`refund_dt` between `sta`.`charge_dt` and `sta`.`charge_dt` + 1209600 and not (`sta`.`trial` > 0 and not (toDate(`sta`.`charge_dt`) = toDate(`sta`.`subscribed_dt`)) and `sta`.`is_trial2instant` = 0 and `sta`.`is_web_plan_change` = 0 and `sta`.`is_otp` = 0 and `sta`.`is_access_intro` = 0 and `sta`.`is_trial_outcome_pending` = 1)), 0)
+        + coalesce(sumIf(`sta`.`expected_trial_net_price` * `sta`.`expected_trial_conversion`, `sta`.`subscribed_dt` between `eut`.`exp_start_dt` and `eut`.`exp_start_dt` + {attribution_window_seconds} and `sta`.`trial` > 0 and not (toDate(`sta`.`charge_dt`) = toDate(`sta`.`subscribed_dt`)) and `sta`.`is_trial2instant` = 0 and `sta`.`is_web_plan_change` = 0 and `sta`.`is_otp` = 0 and `sta`.`is_access_intro` = 0 and `sta`.`is_trial_outcome_pending` = 1), 0) as `expected_revenue`,
+    any(`epu`.`expected_revenue_per_user_var`) as `expected_arpu_user_var`,
+    ifNotFinite(coalesce(sumIf(`sta`.`expected_trial_net_price` * `sta`.`expected_trial_net_price` * greatest(`sta`.`expected_trial_conversion` * (1 - `sta`.`expected_trial_conversion`), 0), `sta`.`subscribed_dt` between `eut`.`exp_start_dt` and `eut`.`exp_start_dt` + {attribution_window_seconds} and `sta`.`trial` > 0 and not (toDate(`sta`.`charge_dt`) = toDate(`sta`.`subscribed_dt`)) and `sta`.`is_trial2instant` = 0 and `sta`.`is_web_plan_change` = 0 and `sta`.`is_otp` = 0 and `sta`.`is_access_intro` = 0 and `sta`.`is_trial_outcome_pending` = 1), 0), 0) as `expected_pending_trial_var_sum`,
     coalesce(sumIf(`sta`.`refund_revenue`, `sta`.`subscribed_dt` between `eut`.`exp_start_dt` and `eut`.`exp_start_dt` + {attribution_window_seconds} and `sta`.`charge_dt` between `sta`.`subscribed_dt` and `sta`.`first_charge_expected_dt` + 86400 and `sta`.`refund_dt` between `sta`.`charge_dt` and `sta`.`charge_dt` + 1209600), 0) as `refund_revenue`,
     uniqExactIf((`sta`.`subscription_id`, `sta`.`product_id`, toDate(`sta`.`subscribed_dt`)), `sta`.`subscribed_dt` < `eut`.`exp_start_dt` and `sta`.`charge_dt` >= `sta`.`subscribed_dt`) as `recurrent_charge_cnt`,
     coalesce(sumIf(`sta`.`revenue`, `sta`.`subscribed_dt` < `eut`.`exp_start_dt` and `sta`.`charge_dt` >= `sta`.`subscribed_dt`), 0) as `recurrent_revenue`,
@@ -556,6 +603,12 @@ on
     toDate(`eut`.`exp_start_dt`) = `cpu`.`dt`
 and
     `eut`.`variation` = `cpu`.`variation`
+left join
+    `expected_revenue_per_user` as `epu`
+on
+    toDate(`eut`.`exp_start_dt`) = `epu`.`dt`
+and
+    `eut`.`variation` = `epu`.`variation`
 group by
     toDate(`eut`.`exp_start_dt`),
     `eut`.`variation`

@@ -196,7 +196,7 @@ expected_revenue:
   - display_name: "Expected Revenue, $"
   - sources: ["UG_WEB", "UG_IOS", "UG_ANDROID", "UGT_ANDROID", "UGT_IOS", "UG_CRM"]
   - platforms: ["all"]
-  - description: "revenue from charges with clean trial revenue replaced by expected subscription-price-based trial revenue"
+  - description: "revenue from charges minus refunds, with only pending clean trials (expected first charge not yet matured) valued by subscription price times historical trial conversion"
   - table_position: 21
   - include_in_summary: false
   - prefix: "$"
