@@ -615,6 +615,24 @@ table_code = get_design_reality_check_confluence_table_code(
 
 Для forecast-блока полного отчета можно передать `get_experiment_confluence_report_code(..., daily_users_by_client={"UG_WEB": 12000, "UG_IOS": 8000})`; при валидных положительных значениях для всех выбранных клиентов они будут использованы вместо recent users в rollout forecast.
 
+### Отчет без графиков и отдельная страница с графиками
+
+```python
+from ug_experiment_calculator import (
+    get_experiment_confluence_charts_code,
+    get_experiment_confluence_report_code,
+)
+
+report_code = get_experiment_confluence_report_code(7361, separate_charts=True)
+charts_code = get_experiment_confluence_charts_code(7361)
+```
+
+С `separate_charts=True` (с версии 0.26.0, по умолчанию `False`) в отчете нет графиков и строк `cumulatives`, а внутри каждого клиента три раздела: `Monetization`, `Retention`, `Tab View`. Без параметра отчет не меняется.
+
+`get_experiment_confluence_charts_code(exp_id, clients=None, segments=None, ...)` возвращает только графики: p-value и diff по дням для метрик, значения по дням для статистик. `build_experiment_confluence_charts_code(client_rows)` собирает то же из готовых строк `{client: {"metrics": rows, "stats": rows}}`. Страницы и заголовки создает вызывающий код. Пустая строка означает, что графиков нет и подстраница не нужна; для CRM-эксперимента так всегда.
+
+В `build_experiment_confluence_report_code(..., separate_charts=True)` параметр меняет только разметку: в `client_blocks` нужно передавать таблицы, собранные без графиков. Графики, которые уже есть в таблицах, останутся в отчете, ошибки не будет.
+
 ## Latest summary DataFrame
 
 Модуль `ug_experiment_calculator.summary_tables` возвращает две pandas-таблицы по последней доступной дате эксперимента.
