@@ -32,6 +32,7 @@ Use lower-level repository methods only when you intentionally need part of the 
 For Confluence/report output, use getters that read ClickHouse when possible:
 
 - `get_experiment_confluence_report_code(...)`
+- `get_experiment_confluence_charts_code(...)`
 - `get_experiment_confluence_table_code(...)`
 - `get_experiment_stats_confluence_table_code(...)`
 - `get_latest_experiment_summary_tables(...)`
@@ -40,6 +41,10 @@ For Confluence/report output, use getters that read ClickHouse when possible:
 - `get_metric_echarts_code(...)`
 
 Use `build_*` variants only when you already have rows/DataFrames locally.
+
+`get_experiment_confluence_report_code(..., separate_charts=True)` (since 0.26.0) returns the report without charts and `cumulatives` rows, one expand per section (Monetization / Retention / Tab View). `get_experiment_confluence_charts_code(...)`, or `build_experiment_confluence_charts_code(client_rows)` for local rows `{client: {"metrics": rows, "stats": rows}}`, returns the body with only the charts for a sub-page; `""` means there is nothing to publish (always so for CRM experiments). The caller creates the pages and adds the headings. The default report is unchanged.
+
+`build_experiment_confluence_report_code(..., separate_charts=True)` changes only the layout: pass `client_blocks` with tables built without charts, because charts already inside them are kept without an error.
 
 ## Critical Table Contracts
 

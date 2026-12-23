@@ -768,7 +768,7 @@ class VersionAndDocsTest(unittest.TestCase):
     def test_package_version(self) -> None:
         text = (REPO_ROOT / "pyproject.toml").read_text(encoding="utf-8")
         versions = re.findall(r'^version\s*=\s*"([^"]+)"', text, re.MULTILINE)
-        self.assertEqual(versions, ["0.25.0"])
+        self.assertEqual(versions, ["0.26.0"])
 
     def test_agents_monetization_contracts_names_the_rule_and_the_columns(self) -> None:
         section = _section((REPO_ROOT / "AGENTS.md").read_text(encoding="utf-8"), "Monetization Contracts")
