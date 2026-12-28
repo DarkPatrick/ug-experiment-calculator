@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass
 import datetime
 from html import escape
@@ -119,6 +119,25 @@ class _MetricTableConfig:
     suffix: str
     value_type: str
     source_index: int
+
+
+@dataclass(frozen=True)
+class _ReportSection:
+    key: str
+    title: str
+    metrics_label: str
+    stats_label: str
+    domain: str
+    subdomain: str | None
+
+
+_REPORT_SECTIONS: tuple[_ReportSection, ...] = (
+    _ReportSection("monetization", "Monetization", "Monetization Metrics", "Monetization Stats", "monetization", None),
+    _ReportSection("retention", "Retention", "Retention Metrics", "Retention Stats", "product", "retention"),
+    _ReportSection("tab", "Tab View", "Tab View Metrics", "Long Tab View Stats", "product", "tab"),
+)
+METRIC_CHARTS_COLUMNS: tuple[str, ...] = ("Metric", "P-value by day", "Lift by day")
+STATS_CHARTS_COLUMNS: tuple[str, ...] = ("Metric", "Values by day")
 
 
 def get_experiment_confluence_table_data(
@@ -352,6 +371,7 @@ def get_experiment_confluence_report_code(
     ensure_experiment_users: bool = False,
     daily_users_by_client: Any = None,
     crm_include_landing_funnel: bool = True,
+    separate_charts: bool = False,
 ) -> str:
     from .repository import get_experiment, get_experiment_clients
 
@@ -395,71 +415,33 @@ def get_experiment_confluence_report_code(
         thousands_separator=thousands_separator,
     )
 
-    client_blocks = {
-        client: {
-            "monetization_metrics": _get_report_metric_table_code(
+    client_blocks = {}
+    for client in selected_clients:
+        sections = {}
+        for section in _REPORT_SECTIONS:
+            sections[f"{section.key}_metrics"] = _get_report_metric_table_code(
                 exp_id,
                 client=client,
                 segments=segments,
                 metrics_yaml_path=metrics_yaml_path or cfg.metrics_yaml_path,
-                domain="monetization",
-                subdomain=None,
+                domain=section.domain,
+                subdomain=section.subdomain,
                 config=cfg,
                 thousands_separator=thousands_separator,
-            ),
-            "retention_metrics": _get_report_metric_table_code(
-                exp_id,
-                client=client,
-                segments=segments,
-                metrics_yaml_path=metrics_yaml_path or cfg.metrics_yaml_path,
-                domain="product",
-                subdomain="retention",
-                config=cfg,
-                thousands_separator=thousands_separator,
-            ),
-            "tab_metrics": _get_report_metric_table_code(
-                exp_id,
-                client=client,
-                segments=segments,
-                metrics_yaml_path=metrics_yaml_path or cfg.metrics_yaml_path,
-                domain="product",
-                subdomain="tab",
-                config=cfg,
-                thousands_separator=thousands_separator,
-            ),
-            "monetization_stats": _get_report_stats_table_code(
+                include_charts=not separate_charts,
+            )
+            sections[f"{section.key}_stats"] = _get_report_stats_table_code(
                 exp_id,
                 client=client,
                 segments=segments,
                 stats_yaml_path=stats_yaml_path or cfg.stats_yaml_path,
-                domain="monetization",
-                subdomain=None,
+                domain=section.domain,
+                subdomain=section.subdomain,
                 config=cfg,
                 thousands_separator=thousands_separator,
-            ),
-            "retention_stats": _get_report_stats_table_code(
-                exp_id,
-                client=client,
-                segments=segments,
-                stats_yaml_path=stats_yaml_path or cfg.stats_yaml_path,
-                domain="product",
-                subdomain="retention",
-                config=cfg,
-                thousands_separator=thousands_separator,
-            ),
-            "tab_stats": _get_report_stats_table_code(
-                exp_id,
-                client=client,
-                segments=segments,
-                stats_yaml_path=stats_yaml_path or cfg.stats_yaml_path,
-                domain="product",
-                subdomain="tab",
-                config=cfg,
-                thousands_separator=thousands_separator,
-            ),
-        }
-        for client in selected_clients
-    }
+                include_charts=not separate_charts,
+            )
+        client_blocks[client] = sections
 
     date_start, report_date_end = _experiment_dates(exp_info)
     return build_experiment_confluence_report_code(
@@ -470,6 +452,49 @@ def get_experiment_confluence_report_code(
         forecast_code=forecast_code,
         design_reality_check_code=design_reality_check_code,
         client_blocks=client_blocks,
+        separate_charts=separate_charts,
+    )
+
+
+def get_experiment_confluence_charts_code(
+    exp_id: int,
+    *,
+    clients: Optional[Sequence[str]] = None,
+    segments: Optional[Sequence[str]] = None,
+    stats_yaml_path: str | Path | None = None,
+    metrics_yaml_path: str | Path | None = None,
+    config: Optional[ExperimentCalculatorConfig] = None,
+) -> str:
+    from .repository import get_experiment, get_experiment_clients
+
+    cfg = config or ExperimentCalculatorConfig.from_env()
+    exp_info = get_experiment(exp_id, config=cfg)
+    if exp_info.get("is_crm"):
+        # The CRM report template has no charts.
+        return ""
+    selected_clients = _ordered_report_clients(
+        get_experiment_clients(exp_info, list(clients) if clients is not None else None, config=cfg)
+    )
+
+    metrics_path = metrics_yaml_path or cfg.metrics_yaml_path
+    stats_path = stats_yaml_path or cfg.stats_yaml_path
+    metric_names = [metric_config.name for metric_config in _load_metric_table_configs(metrics_path)]
+    stat_names = [stats_config.name for stats_config in _load_metric_table_configs(stats_path)]
+    client_rows = {
+        client: {
+            "metrics": get_experiment_confluence_table_data(
+                exp_id, clients=[client], segments=segments, metrics=metric_names, config=cfg
+            ),
+            "stats": get_experiment_stats_confluence_table_data(
+                exp_id, clients=[client], segments=segments, metrics=stat_names, config=cfg
+            ),
+        }
+        for client in selected_clients
+    }
+    return build_experiment_confluence_charts_code(
+        client_rows,
+        metrics_yaml_path=metrics_path,
+        stats_yaml_path=stats_path,
     )
 
 
@@ -482,7 +507,10 @@ def build_experiment_confluence_report_code(
     forecast_code: str,
     client_blocks: Mapping[str, Mapping[str, str]],
     design_reality_check_code: str = "",
+    separate_charts: bool = False,
 ) -> str:
+    # separate_charts changes the layout only: client_blocks must already come without charts.
+    build_client_body = _build_separate_report_client_body if separate_charts else _build_report_client_body
     body_blocks = [
         _date_range_paragraph(date_start, date_end),
         _paragraph(_strong_text("Exposure event: ") + escape(str(exposure_event))),
@@ -495,10 +523,29 @@ def build_experiment_confluence_report_code(
 
     for client in _ordered_report_clients(client_blocks):
         sections = client_blocks[client]
-        body_blocks.append(_ui_expand(str(client), _build_report_client_body(sections)))
+        body_blocks.append(_ui_expand(str(client), build_client_body(sections)))
 
     body_blocks.append(_heading(2, "Insights"))
     return _ui_expand(f"#{int(exp_id)}", "\n".join(body_blocks), expanded=True)
+
+
+def build_experiment_confluence_charts_code(
+    client_rows: Mapping[str, Mapping[str, pd.DataFrame | Iterable[Mapping[str, Any]] | None]],
+    *,
+    metrics_yaml_path: str | Path | None = None,
+    stats_yaml_path: str | Path | None = None,
+) -> str:
+    cfg = ExperimentCalculatorConfig.from_env()
+    client_blocks = []
+    for client in _ordered_report_clients(client_rows):
+        client_body = _build_charts_client_body(
+            client_rows[client] or {},
+            metrics_yaml_path=metrics_yaml_path or cfg.metrics_yaml_path,
+            stats_yaml_path=stats_yaml_path or cfg.stats_yaml_path,
+        )
+        if client_body:
+            client_blocks.append(_ui_expand(client, client_body))
+    return "\n".join(client_blocks)
 
 
 def build_experiment_confluence_table_code(
@@ -699,6 +746,7 @@ def _get_report_metric_table_code(
     subdomain: str | None,
     config: ExperimentCalculatorConfig,
     thousands_separator: bool,
+    include_charts: bool = True,
 ) -> str:
     metric_configs = _load_metric_table_configs(metrics_yaml_path, domain=domain, subdomain=subdomain)
     if not metric_configs:
@@ -717,6 +765,7 @@ def _get_report_metric_table_code(
         domain=domain,
         subdomain=subdomain,
         thousands_separator=thousands_separator,
+        include_charts=include_charts,
     )
 
 
@@ -730,6 +779,7 @@ def _get_report_stats_table_code(
     subdomain: str | None,
     config: ExperimentCalculatorConfig,
     thousands_separator: bool,
+    include_charts: bool = True,
 ) -> str:
     stats_configs = _load_metric_table_configs(stats_yaml_path, domain=domain, subdomain=subdomain)
     if not stats_configs:
@@ -748,6 +798,7 @@ def _get_report_stats_table_code(
         domain=domain,
         subdomain=subdomain,
         thousands_separator=thousands_separator,
+        include_charts=include_charts,
     )
 
 
@@ -758,6 +809,7 @@ def _build_experiment_confluence_table_body(
     domain: str,
     subdomain: str | None,
     thousands_separator: bool,
+    include_charts: bool = True,
 ) -> str:
     df = _prepare_table_rows(rows)
     metric_configs = _load_metric_table_configs(metrics_yaml_path, domain=domain, subdomain=subdomain)
@@ -773,6 +825,7 @@ def _build_experiment_confluence_table_body(
             client_df,
             metric_configs,
             thousands_separator=thousands_separator,
+            include_charts=include_charts,
         )
         if not table_html:
             continue
@@ -791,6 +844,7 @@ def _build_experiment_stats_confluence_table_body(
     domain: str,
     subdomain: str | None,
     thousands_separator: bool,
+    include_charts: bool = True,
 ) -> str:
     df = _prepare_stats_table_rows(rows)
     stats_configs = _load_metric_table_configs(stats_yaml_path, domain=domain, subdomain=subdomain)
@@ -806,6 +860,7 @@ def _build_experiment_stats_confluence_table_body(
             client_df,
             stats_configs,
             thousands_separator=thousands_separator,
+            include_charts=include_charts,
         )
         if not table_html:
             continue
@@ -1106,6 +1161,7 @@ def _build_client_table(
     metric_configs: list[_MetricTableConfig],
     *,
     thousands_separator: bool,
+    include_charts: bool = True,
 ) -> str:
     metric_names = set(df["metric"])
     metric_configs = [metric_config for metric_config in metric_configs if metric_config.name in metric_names]
@@ -1124,6 +1180,7 @@ def _build_client_table(
                 segment_df,
                 metric_configs,
                 thousands_separator=thousands_separator,
+                include_charts=include_charts,
             )
         )
     return _table(rows, header_row_count=header_row_count)
@@ -1134,6 +1191,7 @@ def _build_stats_client_table(
     stats_configs: list[_MetricTableConfig],
     *,
     thousands_separator: bool,
+    include_charts: bool = True,
 ) -> str:
     metric_names = set(df["metric"])
     stats_configs = [stats_config for stats_config in stats_configs if stats_config.name in metric_names]
@@ -1152,6 +1210,7 @@ def _build_stats_client_table(
                 segment_df,
                 stats_configs,
                 thousands_separator=thousands_separator,
+                include_charts=include_charts,
             )
         )
     return _table(rows, header_row_count=header_row_count)
@@ -1162,6 +1221,7 @@ def _build_segment_rows(
     metric_configs: list[_MetricTableConfig],
     *,
     thousands_separator: bool,
+    include_charts: bool = True,
 ) -> list[str]:
     latest_df = _latest_rows(df)
     test_variations = _test_variations(latest_df)
@@ -1195,7 +1255,8 @@ def _build_segment_rows(
             )
         )
 
-    rows.append(_cumulatives_row(df, metric_configs))
+    if include_charts:
+        rows.append(_cumulatives_row(df, metric_configs))
     return rows
 
 
@@ -1204,6 +1265,7 @@ def _build_stats_segment_rows(
     stats_configs: list[_MetricTableConfig],
     *,
     thousands_separator: bool,
+    include_charts: bool = True,
 ) -> list[str]:
     latest_df = _latest_stats_rows(df)
     variations = _stat_variations(latest_df)
@@ -1225,7 +1287,8 @@ def _build_stats_segment_rows(
             )
         )
 
-    rows.append(_stats_cumulatives_row(df, stats_configs))
+    if include_charts:
+        rows.append(_stats_cumulatives_row(df, stats_configs))
     return rows
 
 
@@ -1349,30 +1412,109 @@ def _pvalue_row(
 def _cumulatives_row(df: pd.DataFrame, metric_configs: list[_MetricTableConfig]) -> str:
     cells = [_row_header_cell("cumulatives")]
     for metric_config in metric_configs:
-        metric_rows = df[df["metric"] == metric_config.name]
-        if metric_rows.empty:
-            cells.append(_cell(""))
-            continue
-
-        chart_code = "\n".join([
-            build_metric_confluence_chart_code(metric_rows, metric_config.name),
-            build_metric_confluence_lift_chart_code(metric_rows, metric_config.name),
-        ])
-        cells.append(_cell(chart_code, raw=True))
+        cells.append(_charts_cell(_metric_chart_codes(df, metric_config)))
     return _row(cells)
 
 
 def _stats_cumulatives_row(df: pd.DataFrame, stats_configs: list[_MetricTableConfig]) -> str:
     cells = [_row_header_cell("cumulatives")]
     for stats_config in stats_configs:
-        metric_rows = df[df["metric"] == stats_config.name]
-        if metric_rows.empty:
-            cells.append(_cell(""))
-            continue
-
-        chart_code = build_stat_confluence_chart_code(metric_rows, stats_config.name)
-        cells.append(_cell(chart_code, raw=True))
+        cells.append(_charts_cell(_stat_chart_codes(df, stats_config)))
     return _row(cells)
+
+
+def _metric_chart_codes(df: pd.DataFrame, metric_config: _MetricTableConfig) -> list[str]:
+    metric_rows = df[df["metric"] == metric_config.name]
+    if metric_rows.empty:
+        return []
+    return [
+        build_metric_confluence_chart_code(metric_rows, metric_config.name),
+        build_metric_confluence_lift_chart_code(metric_rows, metric_config.name),
+    ]
+
+
+def _stat_chart_codes(df: pd.DataFrame, stats_config: _MetricTableConfig) -> list[str]:
+    metric_rows = df[df["metric"] == stats_config.name]
+    if metric_rows.empty:
+        return []
+    return [build_stat_confluence_chart_code(metric_rows, stats_config.name)]
+
+
+def _charts_cell(chart_codes: Sequence[str]) -> str:
+    return _cell("\n".join(chart_codes), raw=True) if chart_codes else _cell("")
+
+
+def _build_charts_client_body(
+    rows: Mapping[str, pd.DataFrame | Iterable[Mapping[str, Any]] | None],
+    *,
+    metrics_yaml_path: str | Path,
+    stats_yaml_path: str | Path,
+) -> str:
+    metric_rows, stats_rows = rows.get("metrics"), rows.get("stats")
+    metrics_df = _prepare_table_rows([] if metric_rows is None else metric_rows)
+    stats_df = _prepare_stats_table_rows([] if stats_rows is None else stats_rows)
+
+    section_blocks = []
+    for section in _REPORT_SECTIONS:
+        scope = {"domain": section.domain, "subdomain": section.subdomain}
+        metrics_body = _build_charts_table_body(
+            metrics_df,
+            _load_metric_table_configs(metrics_yaml_path, **scope),
+            METRIC_CHARTS_COLUMNS,
+            _metric_chart_codes,
+        )
+        stats_body = _build_charts_table_body(
+            stats_df,
+            _load_metric_table_configs(stats_yaml_path, **scope),
+            STATS_CHARTS_COLUMNS,
+            _stat_chart_codes,
+        )
+        section_body = _join_report_blocks([
+            _report_labeled_table(section.metrics_label, metrics_body) if metrics_body else "",
+            _report_labeled_table(section.stats_label, stats_body) if stats_body else "",
+        ])
+        if section_body:
+            section_blocks.append(_ui_expand(section.title, section_body))
+    return "\n".join(section_blocks)
+
+
+def _build_charts_table_body(
+    df: pd.DataFrame,
+    item_configs: list[_MetricTableConfig],
+    columns: Sequence[str],
+    chart_codes: Callable[[pd.DataFrame, _MetricTableConfig], list[str]],
+) -> str:
+    df = df[df["metric"].isin([item_config.name for item_config in item_configs])]
+    client_names = _ordered_values(df["client"])
+    client_blocks = []
+    for client in client_names:
+        table_html = _build_charts_client_table(df[df["client"] == client], item_configs, columns, chart_codes)
+        client_blocks.append(_ui_expand(str(client), table_html) if len(client_names) > 1 else table_html)
+    return "\n".join(client_blocks)
+
+
+def _build_charts_client_table(
+    df: pd.DataFrame,
+    item_configs: list[_MetricTableConfig],
+    columns: Sequence[str],
+    chart_codes: Callable[[pd.DataFrame, _MetricTableConfig], list[str]],
+) -> str:
+    item_names = set(df["metric"])
+    item_configs = [item_config for item_config in item_configs if item_config.name in item_names]
+    header_row = _row([_cell(column, background=HEADER_COLOR, bold=True, align="left") for column in columns])
+
+    rows = []
+    segment_names = _ordered_segments(df["segment"])
+    for segment in segment_names:
+        segment_df = df[df["segment"] == segment]
+        if segment != TOTAL_SEGMENT:
+            rows.append(_segment_row(str(segment), len(columns)))
+        rows.append(header_row)
+        for item_config in item_configs:
+            chart_cells = [_charts_cell([code]) for code in chart_codes(segment_df, item_config)]
+            empty_cells = [_charts_cell([])] * (len(columns) - 1)
+            rows.append(_row([_row_header_cell(item_config.display_name), *(chart_cells or empty_cells)]))
+    return _table(rows, header_row_count=1 if segment_names[0] == TOTAL_SEGMENT else 2)
 
 
 def _prepare_rollout_impact_client_block(
@@ -2450,16 +2592,26 @@ def _cell_attributes(
 
 def _build_report_client_body(sections: Mapping[str, str]) -> str:
     stats_body = _join_report_blocks([
-        _report_labeled_table("Monetization Stats", sections.get("monetization_stats", "")),
-        _report_labeled_table("Retention Stats", sections.get("retention_stats", "")),
-        _report_labeled_table("Long Tab View Stats", sections.get("tab_stats", "")),
+        _report_labeled_table(section.stats_label, sections.get(f"{section.key}_stats", ""))
+        for section in _REPORT_SECTIONS
     ])
     return _join_report_blocks([
-        _report_labeled_table("Monetization Metrics", sections.get("monetization_metrics", "")),
-        _report_labeled_table("Retention Metrics", sections.get("retention_metrics", "")),
-        _report_labeled_table("Tab View Metrics", sections.get("tab_metrics", "")),
+        *[
+            _report_labeled_table(section.metrics_label, sections.get(f"{section.key}_metrics", ""))
+            for section in _REPORT_SECTIONS
+        ],
         _ui_expand("Stats", stats_body),
     ])
+
+
+def _build_separate_report_client_body(sections: Mapping[str, str]) -> str:
+    return "\n".join(
+        _ui_expand(section.title, _join_report_blocks([
+            _report_labeled_table(section.metrics_label, sections.get(f"{section.key}_metrics", "")),
+            _ui_expand("Stats", _report_labeled_table(section.stats_label, sections.get(f"{section.key}_stats", ""))),
+        ]))
+        for section in _REPORT_SECTIONS
+    )
 
 
 def _report_labeled_table(label: str, body: str) -> str:

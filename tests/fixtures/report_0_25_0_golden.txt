@@ -1,0 +1,1030 @@
+<ac:structured-macro ac:name="ui-expand" ac:macro-id="00000000-0000-0000-0000-000000000000">
+  <ac:parameter ac:name="title">#7001</ac:parameter>
+  <ac:parameter ac:name="expanded">true</ac:parameter>
+  <ac:rich-text-body>
+<p><time datetime="2026-01-01" /> - <time datetime="2026-01-03" /></p>
+<p><strong>Exposure event: </strong>Plans &lt;View&gt;</p>
+<h2>Decision</h2>
+<h3>Next steps</h3>
+<h2>Forecast (per day)</h2>
+<table>
+  <thead>
+    <tr><th class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong></strong></p></th><th class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:center" colspan="2"><p><strong>UG_WEB</strong></p></th><th class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:right" rowspan="2"></th><th class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:center" colspan="2"><p><strong>UGT_IOS</strong></p></th><th class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:right" rowspan="2"></th><th class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:center" colspan="2"><p><strong>UG_IOS</strong></p></th></tr>
+    <tr><th class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>Variations</strong></p></th><th class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:right"><p><strong>Experiment Start</strong></p></th><th class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:right"><p><strong>members</strong></p></th><th class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:right"><p><strong>Experiment Start</strong></p></th><th class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:right"><p><strong>members</strong></p></th><th class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:right"><p><strong>Experiment Start</strong></p></th><th class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:right"><p><strong>members</strong></p></th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>control</strong></p></td><td style="text-align:right"><p>5,000</p></td><td style="text-align:right"><p>5,000.00</p></td><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:right" rowspan="5"></td><td style="text-align:right"><p>5,000</p></td><td style="text-align:right"><p></p></td><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:right" rowspan="5"></td><td style="text-align:right"><p>5,000</p></td><td style="text-align:right"><p></p></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>variation 2</strong></p></td><td style="text-align:right"><p>5,000</p></td><td style="text-align:right"><p>5,000.00</p></td><td style="text-align:right"><p>5,000</p></td><td style="text-align:right"><p></p></td><td style="text-align:right"><p>5,000</p></td><td style="text-align:right"><p></p></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>diff</strong></p></td><td style="text-align:right"><p></p></td><td style="text-align:right"><p>0.00</p></td><td style="text-align:right"><p></p></td><td style="text-align:right"><p></p></td><td style="text-align:right"><p></p></td><td style="text-align:right"><p></p></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>variation 3</strong></p></td><td style="text-align:right"><p>5,000</p></td><td style="text-align:right"><p>5,000.00</p></td><td style="text-align:right"><p>5,000</p></td><td style="text-align:right"><p></p></td><td style="text-align:right"><p>5,000</p></td><td style="text-align:right"><p></p></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>diff</strong></p></td><td style="text-align:right"><p></p></td><td style="text-align:right"><p>0.00</p></td><td style="text-align:right"><p></p></td><td style="text-align:right"><p></p></td><td style="text-align:right"><p></p></td><td style="text-align:right"><p></p></td></tr>
+  </tbody>
+</table>
+<ac:structured-macro ac:name="ui-expand" ac:macro-id="00000000-0000-0000-0000-000000000000">
+  <ac:parameter ac:name="title">Design vs Reality check</ac:parameter>
+  <ac:rich-text-body>
+<table>
+  <thead>
+    <tr><th class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left" rowspan="2"><p><strong>Platform</strong></p></th><th class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left" rowspan="2"><p><strong>Type</strong></p></th><th class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left" rowspan="2"><p><strong>Duration (days)</strong></p></th><th class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left" colspan="3"><p><strong>Sample size</strong></p></th><th class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left" rowspan="2"><p><strong>Other</strong></p></th></tr>
+    <tr><th class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>control</strong></p></th><th class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>variation 2</strong></p></th><th class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>variation 3</strong></p></th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left" rowspan="3"><p><strong>UG_WEB</strong></p></td><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>Design</strong></p></td><td style="text-align:right"><p>0</p></td><td style="text-align:right"><p>0</p></td><td style="text-align:right"><p>0</p></td><td style="text-align:right"><p>0</p></td><td style="text-align:left" rowspan="3"><ac:task-list>
+  <ac:task>
+    <ac:task-id>00000000-0000-0000-0000-000000000000</ac:task-id>
+    <ac:task-status>complete</ac:task-status>
+    <ac:task-body>No visible bugs were found throughout the experiment</ac:task-body>
+  </ac:task>
+  <ac:task>
+    <ac:task-id>00000000-0000-0000-0000-000000000000</ac:task-id>
+    <ac:task-status>complete</ac:task-status>
+    <ac:task-body>No external effects are visible</ac:task-body>
+  </ac:task>
+</ac:task-list></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>Experiment</strong></p></td><td style="text-align:right"><p>2</p></td><td style="text-align:right"><p>2,076</p></td><td style="text-align:right"><p>2,077</p></td><td style="text-align:right"><p>2,078</p></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>Checks</strong></p></td><td style="text-align:left"><ac:task-list>
+  <ac:task>
+    <ac:task-id>00000000-0000-0000-0000-000000000000</ac:task-id>
+    <ac:task-status>complete</ac:task-status>
+    <ac:task-body>duration of exp ≥ design</ac:task-body>
+  </ac:task>
+</ac:task-list></td><td style="text-align:left" colspan="3"><ac:task-list>
+  <ac:task>
+    <ac:task-id>00000000-0000-0000-0000-000000000000</ac:task-id>
+    <ac:task-status>complete</ac:task-status>
+    <ac:task-body>A/B balance is maintained</ac:task-body>
+  </ac:task>
+</ac:task-list></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left" rowspan="3"><p><strong>UGT_IOS</strong></p></td><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>Design</strong></p></td><td style="text-align:right"><p>0</p></td><td style="text-align:right"><p>0</p></td><td style="text-align:right"><p>0</p></td><td style="text-align:right"><p>0</p></td><td style="text-align:left" rowspan="3"><ac:task-list>
+  <ac:task>
+    <ac:task-id>00000000-0000-0000-0000-000000000000</ac:task-id>
+    <ac:task-status>complete</ac:task-status>
+    <ac:task-body>No visible bugs were found throughout the experiment</ac:task-body>
+  </ac:task>
+  <ac:task>
+    <ac:task-id>00000000-0000-0000-0000-000000000000</ac:task-id>
+    <ac:task-status>complete</ac:task-status>
+    <ac:task-body>No external effects are visible</ac:task-body>
+  </ac:task>
+</ac:task-list></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>Experiment</strong></p></td><td style="text-align:right"><p>2</p></td><td style="text-align:right"><p></p></td><td style="text-align:right"><p></p></td><td style="text-align:right"><p></p></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>Checks</strong></p></td><td style="text-align:left"><ac:task-list>
+  <ac:task>
+    <ac:task-id>00000000-0000-0000-0000-000000000000</ac:task-id>
+    <ac:task-status>complete</ac:task-status>
+    <ac:task-body>duration of exp ≥ design</ac:task-body>
+  </ac:task>
+</ac:task-list></td><td style="text-align:left" colspan="3"><ac:task-list>
+  <ac:task>
+    <ac:task-id>00000000-0000-0000-0000-000000000000</ac:task-id>
+    <ac:task-status>incomplete</ac:task-status>
+    <ac:task-body>A/B balance is maintained</ac:task-body>
+  </ac:task>
+</ac:task-list></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left" rowspan="3"><p><strong>UG_IOS</strong></p></td><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>Design</strong></p></td><td style="text-align:right"><p>0</p></td><td style="text-align:right"><p>0</p></td><td style="text-align:right"><p>0</p></td><td style="text-align:right"><p>0</p></td><td style="text-align:left" rowspan="3"><ac:task-list>
+  <ac:task>
+    <ac:task-id>00000000-0000-0000-0000-000000000000</ac:task-id>
+    <ac:task-status>complete</ac:task-status>
+    <ac:task-body>No visible bugs were found throughout the experiment</ac:task-body>
+  </ac:task>
+  <ac:task>
+    <ac:task-id>00000000-0000-0000-0000-000000000000</ac:task-id>
+    <ac:task-status>complete</ac:task-status>
+    <ac:task-body>No external effects are visible</ac:task-body>
+  </ac:task>
+</ac:task-list></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>Experiment</strong></p></td><td style="text-align:right"><p>2</p></td><td style="text-align:right"><p></p></td><td style="text-align:right"><p></p></td><td style="text-align:right"><p></p></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>Checks</strong></p></td><td style="text-align:left"><ac:task-list>
+  <ac:task>
+    <ac:task-id>00000000-0000-0000-0000-000000000000</ac:task-id>
+    <ac:task-status>complete</ac:task-status>
+    <ac:task-body>duration of exp ≥ design</ac:task-body>
+  </ac:task>
+</ac:task-list></td><td style="text-align:left" colspan="3"><ac:task-list>
+  <ac:task>
+    <ac:task-id>00000000-0000-0000-0000-000000000000</ac:task-id>
+    <ac:task-status>incomplete</ac:task-status>
+    <ac:task-body>A/B balance is maintained</ac:task-body>
+  </ac:task>
+</ac:task-list></td></tr>
+  </tbody>
+</table>
+  </ac:rich-text-body>
+</ac:structured-macro>
+<h2>Significance analysis</h2>
+<ac:structured-macro ac:name="ui-expand" ac:macro-id="00000000-0000-0000-0000-000000000000">
+  <ac:parameter ac:name="title">UG_WEB</ac:parameter>
+  <ac:rich-text-body>
+<p><strong>Monetization Metrics</strong></p>
+<table>
+  <thead>
+    <tr><th class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>Variation</strong></p></th><th class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>ARPU, $</strong></p></th><th class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>members -&gt; buyers, %</strong></p></th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>Control</strong></p></td><td style="text-align:right"><p>$28.25</p></td><td style="text-align:right"><p>28.25%</p></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>Variation 2</strong></p></td><td style="text-align:right"><p>$30.25</p></td><td style="text-align:right"><p>30.25%</p></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>diff, %</strong></p></td><td style="text-align:right"><p>-7.00%</p></td><td style="text-align:right"><p>-7.00%</p></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>pvalue</strong></p></td><td class="highlight-#ffebe6 confluenceTd" data-highlight-colour="#ffebe6" bgcolor="#ffebe6" style="text-align:right"><p>0.018</p></td><td class="highlight-#ffebe6 confluenceTd" data-highlight-colour="#ffebe6" bgcolor="#ffebe6" style="text-align:right"><p>0.018</p></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>Variation 3</strong></p></td><td style="text-align:right"><p>$31.25</p></td><td style="text-align:right"><p>31.25%</p></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>diff, %</strong></p></td><td style="text-align:right"><p>7.00%</p></td><td style="text-align:right"><p>7.00%</p></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>pvalue</strong></p></td><td class="highlight-#e3fcef confluenceTd" data-highlight-colour="#e3fcef" bgcolor="#e3fcef" style="text-align:right"><p>0.014</p></td><td class="highlight-#e3fcef confluenceTd" data-highlight-colour="#e3fcef" bgcolor="#e3fcef" style="text-align:right"><p>0.014</p></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>cumulatives</strong></p></td><td style="text-align:right"><ac:structured-macro ac:name="chart">
+  <ac:parameter ac:name="subTitle">p-value</ac:parameter>
+  <ac:parameter ac:name="type">timeSeries</ac:parameter>
+  <ac:parameter ac:name="width">250</ac:parameter>
+  <ac:parameter ac:name="height">125</ac:parameter>
+  <ac:parameter ac:name="legend">true</ac:parameter>
+  <ac:parameter ac:name="dataOrientation">vertical</ac:parameter>
+  <ac:parameter ac:name="timeSeries">true</ac:parameter>
+  <ac:parameter ac:name="timePeriod">Day</ac:parameter>
+  <ac:parameter ac:name="dateFormat">yyyy-MM-dd</ac:parameter>
+  <ac:parameter ac:name="domainAxisTickUnit">1</ac:parameter>
+  <ac:parameter ac:name="domainAxisLabelAngle">45</ac:parameter>
+  <ac:parameter ac:name="dateTickMarkPosition">middle</ac:parameter>
+  <ac:parameter ac:name="showShapes">false</ac:parameter>
+  <ac:parameter ac:name="dataDisplay">false</ac:parameter>
+  <ac:parameter ac:name="imageFormat">png</ac:parameter>
+  <ac:parameter ac:name="rangeAxisLowerBound">0</ac:parameter>
+  <ac:parameter ac:name="rangeAxisTickUnit">0.25</ac:parameter>
+  <ac:parameter ac:name="colors">#1f77b4,#ff7f0e,#ff0000</ac:parameter>
+  <ac:rich-text-body>
+    <table>
+      <tbody>
+        <tr>
+          <th><p>Date</p></th>
+          <th><p>1 vs 2</p></th>
+          <th><p>1 vs 3</p></th>
+          <th><p>α = 0.05</p></th>
+        </tr>
+        <tr>
+          <td><p>2026-01-01</p></td>
+          <td><p>0.0238</p></td>
+          <td><p>0.0204</p></td>
+          <td><p>0.05</p></td>
+        </tr>
+        <tr>
+          <td><p>2026-01-02</p></td>
+          <td><p>0.0179</p></td>
+          <td><p>0.0143</p></td>
+          <td><p>0.05</p></td>
+        </tr>
+      </tbody>
+    </table>
+  </ac:rich-text-body>
+</ac:structured-macro>
+<ac:structured-macro ac:name="chart">
+  <ac:parameter ac:name="subTitle">diff, %</ac:parameter>
+  <ac:parameter ac:name="type">timeSeries</ac:parameter>
+  <ac:parameter ac:name="width">250</ac:parameter>
+  <ac:parameter ac:name="height">125</ac:parameter>
+  <ac:parameter ac:name="legend">true</ac:parameter>
+  <ac:parameter ac:name="dataOrientation">vertical</ac:parameter>
+  <ac:parameter ac:name="timeSeries">true</ac:parameter>
+  <ac:parameter ac:name="timePeriod">Day</ac:parameter>
+  <ac:parameter ac:name="dateFormat">yyyy-MM-dd</ac:parameter>
+  <ac:parameter ac:name="domainAxisTickUnit">1</ac:parameter>
+  <ac:parameter ac:name="domainAxisLabelAngle">45</ac:parameter>
+  <ac:parameter ac:name="dateTickMarkPosition">middle</ac:parameter>
+  <ac:parameter ac:name="showShapes">false</ac:parameter>
+  <ac:parameter ac:name="dataDisplay">false</ac:parameter>
+  <ac:parameter ac:name="imageFormat">png</ac:parameter>
+  <ac:parameter ac:name="colors">#1f77b4,#ff7f0e</ac:parameter>
+  <ac:rich-text-body>
+    <table>
+      <tbody>
+        <tr>
+          <th><p>Date</p></th>
+          <th><p>1 vs 2</p></th>
+          <th><p>1 vs 3</p></th>
+        </tr>
+        <tr>
+          <td><p>2026-01-01</p></td>
+          <td><p>-3.5</p></td>
+          <td><p>3.5</p></td>
+        </tr>
+        <tr>
+          <td><p>2026-01-02</p></td>
+          <td><p>-7</p></td>
+          <td><p>7</p></td>
+        </tr>
+      </tbody>
+    </table>
+  </ac:rich-text-body>
+</ac:structured-macro></td><td style="text-align:right"><ac:structured-macro ac:name="chart">
+  <ac:parameter ac:name="subTitle">p-value</ac:parameter>
+  <ac:parameter ac:name="type">timeSeries</ac:parameter>
+  <ac:parameter ac:name="width">250</ac:parameter>
+  <ac:parameter ac:name="height">125</ac:parameter>
+  <ac:parameter ac:name="legend">true</ac:parameter>
+  <ac:parameter ac:name="dataOrientation">vertical</ac:parameter>
+  <ac:parameter ac:name="timeSeries">true</ac:parameter>
+  <ac:parameter ac:name="timePeriod">Day</ac:parameter>
+  <ac:parameter ac:name="dateFormat">yyyy-MM-dd</ac:parameter>
+  <ac:parameter ac:name="domainAxisTickUnit">1</ac:parameter>
+  <ac:parameter ac:name="domainAxisLabelAngle">45</ac:parameter>
+  <ac:parameter ac:name="dateTickMarkPosition">middle</ac:parameter>
+  <ac:parameter ac:name="showShapes">false</ac:parameter>
+  <ac:parameter ac:name="dataDisplay">false</ac:parameter>
+  <ac:parameter ac:name="imageFormat">png</ac:parameter>
+  <ac:parameter ac:name="rangeAxisLowerBound">0</ac:parameter>
+  <ac:parameter ac:name="rangeAxisTickUnit">0.25</ac:parameter>
+  <ac:parameter ac:name="colors">#1f77b4,#ff7f0e,#ff0000</ac:parameter>
+  <ac:rich-text-body>
+    <table>
+      <tbody>
+        <tr>
+          <th><p>Date</p></th>
+          <th><p>1 vs 2</p></th>
+          <th><p>1 vs 3</p></th>
+          <th><p>α = 0.05</p></th>
+        </tr>
+        <tr>
+          <td><p>2026-01-01</p></td>
+          <td><p>0.0238</p></td>
+          <td><p>0.0204</p></td>
+          <td><p>0.05</p></td>
+        </tr>
+        <tr>
+          <td><p>2026-01-02</p></td>
+          <td><p>0.0179</p></td>
+          <td><p>0.0143</p></td>
+          <td><p>0.05</p></td>
+        </tr>
+      </tbody>
+    </table>
+  </ac:rich-text-body>
+</ac:structured-macro>
+<ac:structured-macro ac:name="chart">
+  <ac:parameter ac:name="subTitle">diff, %</ac:parameter>
+  <ac:parameter ac:name="type">timeSeries</ac:parameter>
+  <ac:parameter ac:name="width">250</ac:parameter>
+  <ac:parameter ac:name="height">125</ac:parameter>
+  <ac:parameter ac:name="legend">true</ac:parameter>
+  <ac:parameter ac:name="dataOrientation">vertical</ac:parameter>
+  <ac:parameter ac:name="timeSeries">true</ac:parameter>
+  <ac:parameter ac:name="timePeriod">Day</ac:parameter>
+  <ac:parameter ac:name="dateFormat">yyyy-MM-dd</ac:parameter>
+  <ac:parameter ac:name="domainAxisTickUnit">1</ac:parameter>
+  <ac:parameter ac:name="domainAxisLabelAngle">45</ac:parameter>
+  <ac:parameter ac:name="dateTickMarkPosition">middle</ac:parameter>
+  <ac:parameter ac:name="showShapes">false</ac:parameter>
+  <ac:parameter ac:name="dataDisplay">false</ac:parameter>
+  <ac:parameter ac:name="imageFormat">png</ac:parameter>
+  <ac:parameter ac:name="colors">#1f77b4,#ff7f0e</ac:parameter>
+  <ac:rich-text-body>
+    <table>
+      <tbody>
+        <tr>
+          <th><p>Date</p></th>
+          <th><p>1 vs 2</p></th>
+          <th><p>1 vs 3</p></th>
+        </tr>
+        <tr>
+          <td><p>2026-01-01</p></td>
+          <td><p>-3.5</p></td>
+          <td><p>3.5</p></td>
+        </tr>
+        <tr>
+          <td><p>2026-01-02</p></td>
+          <td><p>-7</p></td>
+          <td><p>7</p></td>
+        </tr>
+      </tbody>
+    </table>
+  </ac:rich-text-body>
+</ac:structured-macro></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left" colspan="3"><p><strong>CA &amp; US</strong></p></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>Variation</strong></p></td><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>ARPU, $</strong></p></td><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>members -&gt; buyers, %</strong></p></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>Control</strong></p></td><td style="text-align:right"><p>$32.25</p></td><td style="text-align:right"><p></p></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>Variation 2</strong></p></td><td style="text-align:right"><p>$34.25</p></td><td style="text-align:right"><p></p></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>diff, %</strong></p></td><td style="text-align:right"><p>-8.00%</p></td><td style="text-align:right"><p></p></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>pvalue</strong></p></td><td class="highlight-#ffebe6 confluenceTd" data-highlight-colour="#ffebe6" bgcolor="#ffebe6" style="text-align:right"><p>0.017</p></td><td style="text-align:right"><p></p></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>Variation 3</strong></p></td><td style="text-align:right"><p>$35.25</p></td><td style="text-align:right"><p></p></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>diff, %</strong></p></td><td style="text-align:right"><p>8.00%</p></td><td style="text-align:right"><p></p></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>pvalue</strong></p></td><td class="highlight-#e3fcef confluenceTd" data-highlight-colour="#e3fcef" bgcolor="#e3fcef" style="text-align:right"><p>0.013</p></td><td style="text-align:right"><p></p></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>cumulatives</strong></p></td><td style="text-align:right"><ac:structured-macro ac:name="chart">
+  <ac:parameter ac:name="subTitle">p-value</ac:parameter>
+  <ac:parameter ac:name="type">timeSeries</ac:parameter>
+  <ac:parameter ac:name="width">250</ac:parameter>
+  <ac:parameter ac:name="height">125</ac:parameter>
+  <ac:parameter ac:name="legend">true</ac:parameter>
+  <ac:parameter ac:name="dataOrientation">vertical</ac:parameter>
+  <ac:parameter ac:name="timeSeries">true</ac:parameter>
+  <ac:parameter ac:name="timePeriod">Day</ac:parameter>
+  <ac:parameter ac:name="dateFormat">yyyy-MM-dd</ac:parameter>
+  <ac:parameter ac:name="domainAxisTickUnit">1</ac:parameter>
+  <ac:parameter ac:name="domainAxisLabelAngle">45</ac:parameter>
+  <ac:parameter ac:name="dateTickMarkPosition">middle</ac:parameter>
+  <ac:parameter ac:name="showShapes">false</ac:parameter>
+  <ac:parameter ac:name="dataDisplay">false</ac:parameter>
+  <ac:parameter ac:name="imageFormat">png</ac:parameter>
+  <ac:parameter ac:name="rangeAxisLowerBound">0</ac:parameter>
+  <ac:parameter ac:name="rangeAxisTickUnit">0.25</ac:parameter>
+  <ac:parameter ac:name="colors">#1f77b4,#ff7f0e,#ff0000</ac:parameter>
+  <ac:rich-text-body>
+    <table>
+      <tbody>
+        <tr>
+          <th><p>Date</p></th>
+          <th><p>1 vs 2</p></th>
+          <th><p>1 vs 3</p></th>
+          <th><p>α = 0.05</p></th>
+        </tr>
+        <tr>
+          <td><p>2026-01-01</p></td>
+          <td><p>0.0217</p></td>
+          <td><p>0.0189</p></td>
+          <td><p>0.05</p></td>
+        </tr>
+        <tr>
+          <td><p>2026-01-02</p></td>
+          <td><p>0.0167</p></td>
+          <td><p>0.0135</p></td>
+          <td><p>0.05</p></td>
+        </tr>
+      </tbody>
+    </table>
+  </ac:rich-text-body>
+</ac:structured-macro>
+<ac:structured-macro ac:name="chart">
+  <ac:parameter ac:name="subTitle">diff, %</ac:parameter>
+  <ac:parameter ac:name="type">timeSeries</ac:parameter>
+  <ac:parameter ac:name="width">250</ac:parameter>
+  <ac:parameter ac:name="height">125</ac:parameter>
+  <ac:parameter ac:name="legend">true</ac:parameter>
+  <ac:parameter ac:name="dataOrientation">vertical</ac:parameter>
+  <ac:parameter ac:name="timeSeries">true</ac:parameter>
+  <ac:parameter ac:name="timePeriod">Day</ac:parameter>
+  <ac:parameter ac:name="dateFormat">yyyy-MM-dd</ac:parameter>
+  <ac:parameter ac:name="domainAxisTickUnit">1</ac:parameter>
+  <ac:parameter ac:name="domainAxisLabelAngle">45</ac:parameter>
+  <ac:parameter ac:name="dateTickMarkPosition">middle</ac:parameter>
+  <ac:parameter ac:name="showShapes">false</ac:parameter>
+  <ac:parameter ac:name="dataDisplay">false</ac:parameter>
+  <ac:parameter ac:name="imageFormat">png</ac:parameter>
+  <ac:parameter ac:name="colors">#1f77b4,#ff7f0e</ac:parameter>
+  <ac:rich-text-body>
+    <table>
+      <tbody>
+        <tr>
+          <th><p>Date</p></th>
+          <th><p>1 vs 2</p></th>
+          <th><p>1 vs 3</p></th>
+        </tr>
+        <tr>
+          <td><p>2026-01-01</p></td>
+          <td><p>-4</p></td>
+          <td><p>4</p></td>
+        </tr>
+        <tr>
+          <td><p>2026-01-02</p></td>
+          <td><p>-8</p></td>
+          <td><p>8</p></td>
+        </tr>
+      </tbody>
+    </table>
+  </ac:rich-text-body>
+</ac:structured-macro></td><td style="text-align:right"><p></p></td></tr>
+  </tbody>
+</table>
+<p><br /></p>
+<p><strong>Retention Metrics</strong></p>
+<table>
+  <thead>
+    <tr><th class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>Variation</strong></p></th><th class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>ret7</strong></p></th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>Control</strong></p></td><td style="text-align:right"><p>28.25</p></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>Variation 2</strong></p></td><td style="text-align:right"><p>30.25</p></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>diff, %</strong></p></td><td style="text-align:right"><p>-7.00%</p></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>pvalue</strong></p></td><td class="highlight-#ffebe6 confluenceTd" data-highlight-colour="#ffebe6" bgcolor="#ffebe6" style="text-align:right"><p>0.018</p></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>Variation 3</strong></p></td><td style="text-align:right"><p>31.25</p></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>diff, %</strong></p></td><td style="text-align:right"><p>7.00%</p></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>pvalue</strong></p></td><td class="highlight-#e3fcef confluenceTd" data-highlight-colour="#e3fcef" bgcolor="#e3fcef" style="text-align:right"><p>0.014</p></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>cumulatives</strong></p></td><td style="text-align:right"><ac:structured-macro ac:name="chart">
+  <ac:parameter ac:name="subTitle">p-value</ac:parameter>
+  <ac:parameter ac:name="type">timeSeries</ac:parameter>
+  <ac:parameter ac:name="width">250</ac:parameter>
+  <ac:parameter ac:name="height">125</ac:parameter>
+  <ac:parameter ac:name="legend">true</ac:parameter>
+  <ac:parameter ac:name="dataOrientation">vertical</ac:parameter>
+  <ac:parameter ac:name="timeSeries">true</ac:parameter>
+  <ac:parameter ac:name="timePeriod">Day</ac:parameter>
+  <ac:parameter ac:name="dateFormat">yyyy-MM-dd</ac:parameter>
+  <ac:parameter ac:name="domainAxisTickUnit">1</ac:parameter>
+  <ac:parameter ac:name="domainAxisLabelAngle">45</ac:parameter>
+  <ac:parameter ac:name="dateTickMarkPosition">middle</ac:parameter>
+  <ac:parameter ac:name="showShapes">false</ac:parameter>
+  <ac:parameter ac:name="dataDisplay">false</ac:parameter>
+  <ac:parameter ac:name="imageFormat">png</ac:parameter>
+  <ac:parameter ac:name="rangeAxisLowerBound">0</ac:parameter>
+  <ac:parameter ac:name="rangeAxisTickUnit">0.25</ac:parameter>
+  <ac:parameter ac:name="colors">#1f77b4,#ff7f0e,#ff0000</ac:parameter>
+  <ac:rich-text-body>
+    <table>
+      <tbody>
+        <tr>
+          <th><p>Date</p></th>
+          <th><p>1 vs 2</p></th>
+          <th><p>1 vs 3</p></th>
+          <th><p>α = 0.05</p></th>
+        </tr>
+        <tr>
+          <td><p>2026-01-01</p></td>
+          <td><p>0.0238</p></td>
+          <td><p>0.0204</p></td>
+          <td><p>0.05</p></td>
+        </tr>
+        <tr>
+          <td><p>2026-01-02</p></td>
+          <td><p>0.0179</p></td>
+          <td><p>0.0143</p></td>
+          <td><p>0.05</p></td>
+        </tr>
+      </tbody>
+    </table>
+  </ac:rich-text-body>
+</ac:structured-macro>
+<ac:structured-macro ac:name="chart">
+  <ac:parameter ac:name="subTitle">diff, %</ac:parameter>
+  <ac:parameter ac:name="type">timeSeries</ac:parameter>
+  <ac:parameter ac:name="width">250</ac:parameter>
+  <ac:parameter ac:name="height">125</ac:parameter>
+  <ac:parameter ac:name="legend">true</ac:parameter>
+  <ac:parameter ac:name="dataOrientation">vertical</ac:parameter>
+  <ac:parameter ac:name="timeSeries">true</ac:parameter>
+  <ac:parameter ac:name="timePeriod">Day</ac:parameter>
+  <ac:parameter ac:name="dateFormat">yyyy-MM-dd</ac:parameter>
+  <ac:parameter ac:name="domainAxisTickUnit">1</ac:parameter>
+  <ac:parameter ac:name="domainAxisLabelAngle">45</ac:parameter>
+  <ac:parameter ac:name="dateTickMarkPosition">middle</ac:parameter>
+  <ac:parameter ac:name="showShapes">false</ac:parameter>
+  <ac:parameter ac:name="dataDisplay">false</ac:parameter>
+  <ac:parameter ac:name="imageFormat">png</ac:parameter>
+  <ac:parameter ac:name="colors">#1f77b4,#ff7f0e</ac:parameter>
+  <ac:rich-text-body>
+    <table>
+      <tbody>
+        <tr>
+          <th><p>Date</p></th>
+          <th><p>1 vs 2</p></th>
+          <th><p>1 vs 3</p></th>
+        </tr>
+        <tr>
+          <td><p>2026-01-01</p></td>
+          <td><p>-3.5</p></td>
+          <td><p>3.5</p></td>
+        </tr>
+        <tr>
+          <td><p>2026-01-02</p></td>
+          <td><p>-7</p></td>
+          <td><p>7</p></td>
+        </tr>
+      </tbody>
+    </table>
+  </ac:rich-text-body>
+</ac:structured-macro></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left" colspan="2"><p><strong>CA &amp; US</strong></p></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>Variation</strong></p></td><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>ret7</strong></p></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>Control</strong></p></td><td style="text-align:right"><p>32.25</p></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>Variation 2</strong></p></td><td style="text-align:right"><p>34.25</p></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>diff, %</strong></p></td><td style="text-align:right"><p></p></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>pvalue</strong></p></td><td style="text-align:right"><p></p></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>Variation 3</strong></p></td><td style="text-align:right"><p>35.25</p></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>diff, %</strong></p></td><td style="text-align:right"><p></p></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>pvalue</strong></p></td><td style="text-align:right"><p></p></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>cumulatives</strong></p></td><td style="text-align:right"><ac:structured-macro ac:name="chart">
+  <ac:parameter ac:name="subTitle">p-value</ac:parameter>
+  <ac:parameter ac:name="type">timeSeries</ac:parameter>
+  <ac:parameter ac:name="width">250</ac:parameter>
+  <ac:parameter ac:name="height">125</ac:parameter>
+  <ac:parameter ac:name="legend">true</ac:parameter>
+  <ac:parameter ac:name="dataOrientation">vertical</ac:parameter>
+  <ac:parameter ac:name="timeSeries">true</ac:parameter>
+  <ac:parameter ac:name="timePeriod">Day</ac:parameter>
+  <ac:parameter ac:name="dateFormat">yyyy-MM-dd</ac:parameter>
+  <ac:parameter ac:name="domainAxisTickUnit">1</ac:parameter>
+  <ac:parameter ac:name="domainAxisLabelAngle">45</ac:parameter>
+  <ac:parameter ac:name="dateTickMarkPosition">middle</ac:parameter>
+  <ac:parameter ac:name="showShapes">false</ac:parameter>
+  <ac:parameter ac:name="dataDisplay">false</ac:parameter>
+  <ac:parameter ac:name="imageFormat">png</ac:parameter>
+  <ac:parameter ac:name="rangeAxisLowerBound">0</ac:parameter>
+  <ac:parameter ac:name="rangeAxisTickUnit">0.25</ac:parameter>
+  <ac:parameter ac:name="colors">#1f77b4,#ff7f0e,#ff0000</ac:parameter>
+  <ac:rich-text-body>
+    <table>
+      <tbody>
+        <tr>
+          <th><p>Date</p></th>
+          <th><p>1 vs 2</p></th>
+          <th><p>1 vs 3</p></th>
+          <th><p>α = 0.05</p></th>
+        </tr>
+        <tr>
+          <td><p>2026-01-01</p></td>
+          <td><p>0</p></td>
+          <td><p>0</p></td>
+          <td><p>0.05</p></td>
+        </tr>
+        <tr>
+          <td><p>2026-01-02</p></td>
+          <td><p>0</p></td>
+          <td><p>0</p></td>
+          <td><p>0.05</p></td>
+        </tr>
+      </tbody>
+    </table>
+  </ac:rich-text-body>
+</ac:structured-macro>
+<ac:structured-macro ac:name="chart">
+  <ac:parameter ac:name="subTitle">diff, %</ac:parameter>
+  <ac:parameter ac:name="type">timeSeries</ac:parameter>
+  <ac:parameter ac:name="width">250</ac:parameter>
+  <ac:parameter ac:name="height">125</ac:parameter>
+  <ac:parameter ac:name="legend">true</ac:parameter>
+  <ac:parameter ac:name="dataOrientation">vertical</ac:parameter>
+  <ac:parameter ac:name="timeSeries">true</ac:parameter>
+  <ac:parameter ac:name="timePeriod">Day</ac:parameter>
+  <ac:parameter ac:name="dateFormat">yyyy-MM-dd</ac:parameter>
+  <ac:parameter ac:name="domainAxisTickUnit">1</ac:parameter>
+  <ac:parameter ac:name="domainAxisLabelAngle">45</ac:parameter>
+  <ac:parameter ac:name="dateTickMarkPosition">middle</ac:parameter>
+  <ac:parameter ac:name="showShapes">false</ac:parameter>
+  <ac:parameter ac:name="dataDisplay">false</ac:parameter>
+  <ac:parameter ac:name="imageFormat">png</ac:parameter>
+  <ac:parameter ac:name="colors">#1f77b4,#ff7f0e</ac:parameter>
+  <ac:rich-text-body>
+    <table>
+      <tbody>
+        <tr>
+          <th><p>Date</p></th>
+          <th><p>1 vs 2</p></th>
+          <th><p>1 vs 3</p></th>
+        </tr>
+        <tr>
+          <td><p>2026-01-01</p></td>
+          <td><p>0</p></td>
+          <td><p>0</p></td>
+        </tr>
+        <tr>
+          <td><p>2026-01-02</p></td>
+          <td><p>0</p></td>
+          <td><p>0</p></td>
+        </tr>
+      </tbody>
+    </table>
+  </ac:rich-text-body>
+</ac:structured-macro></td></tr>
+  </tbody>
+</table>
+<p><br /></p>
+<p><strong>Tab View Metrics</strong></p>
+<table>
+  <tbody>
+  </tbody>
+</table>
+<p><br /></p>
+<ac:structured-macro ac:name="ui-expand" ac:macro-id="00000000-0000-0000-0000-000000000000">
+  <ac:parameter ac:name="title">Stats</ac:parameter>
+  <ac:rich-text-body>
+<p><strong>Monetization Stats</strong></p>
+<table>
+  <thead>
+    <tr><th class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>Variation</strong></p></th><th class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>members</strong></p></th><th class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>buyers</strong></p></th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>Control</strong></p></td><td style="text-align:right"><p>2,076.00</p></td><td style="text-align:right"><p>2,066.00</p></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>Variation 2</strong></p></td><td style="text-align:right"><p>2,077.00</p></td><td style="text-align:right"><p>2,067.00</p></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>Variation 3</strong></p></td><td style="text-align:right"><p>2,078.00</p></td><td style="text-align:right"><p>2,068.00</p></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>cumulatives</strong></p></td><td style="text-align:right"><ac:structured-macro ac:name="chart">
+  <ac:parameter ac:name="subTitle">cumulative</ac:parameter>
+  <ac:parameter ac:name="type">timeSeries</ac:parameter>
+  <ac:parameter ac:name="width">250</ac:parameter>
+  <ac:parameter ac:name="height">250</ac:parameter>
+  <ac:parameter ac:name="legend">true</ac:parameter>
+  <ac:parameter ac:name="dataOrientation">vertical</ac:parameter>
+  <ac:parameter ac:name="timeSeries">true</ac:parameter>
+  <ac:parameter ac:name="timePeriod">Day</ac:parameter>
+  <ac:parameter ac:name="dateFormat">yyyy-MM-dd</ac:parameter>
+  <ac:parameter ac:name="domainAxisTickUnit">1</ac:parameter>
+  <ac:parameter ac:name="domainAxisLabelAngle">45</ac:parameter>
+  <ac:parameter ac:name="dateTickMarkPosition">middle</ac:parameter>
+  <ac:parameter ac:name="showShapes">false</ac:parameter>
+  <ac:parameter ac:name="dataDisplay">false</ac:parameter>
+  <ac:parameter ac:name="imageFormat">png</ac:parameter>
+  <ac:parameter ac:name="colors">#1f77b4,#ff7f0e,#2ca02c</ac:parameter>
+  <ac:rich-text-body>
+    <table>
+      <tbody>
+        <tr>
+          <th><p>Date</p></th>
+          <th><p>Control</p></th>
+          <th><p>Variation 2</p></th>
+          <th><p>Variation 3</p></th>
+        </tr>
+        <tr>
+          <td><p>2026-01-01</p></td>
+          <td><p>1,076</p></td>
+          <td><p>1,077</p></td>
+          <td><p>1,078</p></td>
+        </tr>
+        <tr>
+          <td><p>2026-01-02</p></td>
+          <td><p>2,076</p></td>
+          <td><p>2,077</p></td>
+          <td><p>2,078</p></td>
+        </tr>
+      </tbody>
+    </table>
+  </ac:rich-text-body>
+</ac:structured-macro></td><td style="text-align:right"><ac:structured-macro ac:name="chart">
+  <ac:parameter ac:name="subTitle">cumulative</ac:parameter>
+  <ac:parameter ac:name="type">timeSeries</ac:parameter>
+  <ac:parameter ac:name="width">250</ac:parameter>
+  <ac:parameter ac:name="height">250</ac:parameter>
+  <ac:parameter ac:name="legend">true</ac:parameter>
+  <ac:parameter ac:name="dataOrientation">vertical</ac:parameter>
+  <ac:parameter ac:name="timeSeries">true</ac:parameter>
+  <ac:parameter ac:name="timePeriod">Day</ac:parameter>
+  <ac:parameter ac:name="dateFormat">yyyy-MM-dd</ac:parameter>
+  <ac:parameter ac:name="domainAxisTickUnit">1</ac:parameter>
+  <ac:parameter ac:name="domainAxisLabelAngle">45</ac:parameter>
+  <ac:parameter ac:name="dateTickMarkPosition">middle</ac:parameter>
+  <ac:parameter ac:name="showShapes">false</ac:parameter>
+  <ac:parameter ac:name="dataDisplay">false</ac:parameter>
+  <ac:parameter ac:name="imageFormat">png</ac:parameter>
+  <ac:parameter ac:name="colors">#1f77b4,#ff7f0e,#2ca02c</ac:parameter>
+  <ac:rich-text-body>
+    <table>
+      <tbody>
+        <tr>
+          <th><p>Date</p></th>
+          <th><p>Control</p></th>
+          <th><p>Variation 2</p></th>
+          <th><p>Variation 3</p></th>
+        </tr>
+        <tr>
+          <td><p>2026-01-01</p></td>
+          <td><p>1,066</p></td>
+          <td><p>1,067</p></td>
+          <td><p>1,068</p></td>
+        </tr>
+        <tr>
+          <td><p>2026-01-02</p></td>
+          <td><p>2,066</p></td>
+          <td><p>2,067</p></td>
+          <td><p>2,068</p></td>
+        </tr>
+      </tbody>
+    </table>
+  </ac:rich-text-body>
+</ac:structured-macro></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left" colspan="3"><p><strong>CA &amp; US</strong></p></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>Variation</strong></p></td><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>members</strong></p></td><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>buyers</strong></p></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>Control</strong></p></td><td style="text-align:right"><p>2,078.00</p></td><td style="text-align:right"><p></p></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>Variation 2</strong></p></td><td style="text-align:right"><p>2,079.00</p></td><td style="text-align:right"><p></p></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>Variation 3</strong></p></td><td style="text-align:right"><p>2,080.00</p></td><td style="text-align:right"><p></p></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>cumulatives</strong></p></td><td style="text-align:right"><ac:structured-macro ac:name="chart">
+  <ac:parameter ac:name="subTitle">cumulative</ac:parameter>
+  <ac:parameter ac:name="type">timeSeries</ac:parameter>
+  <ac:parameter ac:name="width">250</ac:parameter>
+  <ac:parameter ac:name="height">250</ac:parameter>
+  <ac:parameter ac:name="legend">true</ac:parameter>
+  <ac:parameter ac:name="dataOrientation">vertical</ac:parameter>
+  <ac:parameter ac:name="timeSeries">true</ac:parameter>
+  <ac:parameter ac:name="timePeriod">Day</ac:parameter>
+  <ac:parameter ac:name="dateFormat">yyyy-MM-dd</ac:parameter>
+  <ac:parameter ac:name="domainAxisTickUnit">1</ac:parameter>
+  <ac:parameter ac:name="domainAxisLabelAngle">45</ac:parameter>
+  <ac:parameter ac:name="dateTickMarkPosition">middle</ac:parameter>
+  <ac:parameter ac:name="showShapes">false</ac:parameter>
+  <ac:parameter ac:name="dataDisplay">false</ac:parameter>
+  <ac:parameter ac:name="imageFormat">png</ac:parameter>
+  <ac:parameter ac:name="colors">#1f77b4,#ff7f0e,#2ca02c</ac:parameter>
+  <ac:rich-text-body>
+    <table>
+      <tbody>
+        <tr>
+          <th><p>Date</p></th>
+          <th><p>Control</p></th>
+          <th><p>Variation 2</p></th>
+          <th><p>Variation 3</p></th>
+        </tr>
+        <tr>
+          <td><p>2026-01-01</p></td>
+          <td><p>1,078</p></td>
+          <td><p>1,079</p></td>
+          <td><p>1,080</p></td>
+        </tr>
+        <tr>
+          <td><p>2026-01-02</p></td>
+          <td><p>2,078</p></td>
+          <td><p>2,079</p></td>
+          <td><p>2,080</p></td>
+        </tr>
+      </tbody>
+    </table>
+  </ac:rich-text-body>
+</ac:structured-macro></td><td style="text-align:right"><p></p></td></tr>
+  </tbody>
+</table>
+<p><br /></p>
+<p><strong>Retention Stats</strong></p>
+<table>
+  <thead>
+    <tr><th class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>Variation</strong></p></th><th class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>ret_cnt</strong></p></th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>Control</strong></p></td><td style="text-align:right"><p>2,076.00</p></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>Variation 2</strong></p></td><td style="text-align:right"><p>2,077.00</p></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>Variation 3</strong></p></td><td style="text-align:right"><p>2,078.00</p></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>cumulatives</strong></p></td><td style="text-align:right"><ac:structured-macro ac:name="chart">
+  <ac:parameter ac:name="subTitle">cumulative</ac:parameter>
+  <ac:parameter ac:name="type">timeSeries</ac:parameter>
+  <ac:parameter ac:name="width">250</ac:parameter>
+  <ac:parameter ac:name="height">250</ac:parameter>
+  <ac:parameter ac:name="legend">true</ac:parameter>
+  <ac:parameter ac:name="dataOrientation">vertical</ac:parameter>
+  <ac:parameter ac:name="timeSeries">true</ac:parameter>
+  <ac:parameter ac:name="timePeriod">Day</ac:parameter>
+  <ac:parameter ac:name="dateFormat">yyyy-MM-dd</ac:parameter>
+  <ac:parameter ac:name="domainAxisTickUnit">1</ac:parameter>
+  <ac:parameter ac:name="domainAxisLabelAngle">45</ac:parameter>
+  <ac:parameter ac:name="dateTickMarkPosition">middle</ac:parameter>
+  <ac:parameter ac:name="showShapes">false</ac:parameter>
+  <ac:parameter ac:name="dataDisplay">false</ac:parameter>
+  <ac:parameter ac:name="imageFormat">png</ac:parameter>
+  <ac:parameter ac:name="colors">#1f77b4,#ff7f0e,#2ca02c</ac:parameter>
+  <ac:rich-text-body>
+    <table>
+      <tbody>
+        <tr>
+          <th><p>Date</p></th>
+          <th><p>Control</p></th>
+          <th><p>Variation 2</p></th>
+          <th><p>Variation 3</p></th>
+        </tr>
+        <tr>
+          <td><p>2026-01-01</p></td>
+          <td><p>1,076</p></td>
+          <td><p>1,077</p></td>
+          <td><p>1,078</p></td>
+        </tr>
+        <tr>
+          <td><p>2026-01-02</p></td>
+          <td><p>2,076</p></td>
+          <td><p>2,077</p></td>
+          <td><p>2,078</p></td>
+        </tr>
+      </tbody>
+    </table>
+  </ac:rich-text-body>
+</ac:structured-macro></td></tr>
+  </tbody>
+</table>
+<p><br /></p>
+<p><strong>Long Tab View Stats</strong></p>
+<table>
+  <thead>
+    <tr><th class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>Variation</strong></p></th><th class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>tab_cnt</strong></p></th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>Control</strong></p></td><td style="text-align:right"><p>2,076.00</p></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>Variation 2</strong></p></td><td style="text-align:right"><p>2,077.00</p></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>Variation 3</strong></p></td><td style="text-align:right"><p>2,078.00</p></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>cumulatives</strong></p></td><td style="text-align:right"><ac:structured-macro ac:name="chart">
+  <ac:parameter ac:name="subTitle">cumulative</ac:parameter>
+  <ac:parameter ac:name="type">timeSeries</ac:parameter>
+  <ac:parameter ac:name="width">250</ac:parameter>
+  <ac:parameter ac:name="height">250</ac:parameter>
+  <ac:parameter ac:name="legend">true</ac:parameter>
+  <ac:parameter ac:name="dataOrientation">vertical</ac:parameter>
+  <ac:parameter ac:name="timeSeries">true</ac:parameter>
+  <ac:parameter ac:name="timePeriod">Day</ac:parameter>
+  <ac:parameter ac:name="dateFormat">yyyy-MM-dd</ac:parameter>
+  <ac:parameter ac:name="domainAxisTickUnit">1</ac:parameter>
+  <ac:parameter ac:name="domainAxisLabelAngle">45</ac:parameter>
+  <ac:parameter ac:name="dateTickMarkPosition">middle</ac:parameter>
+  <ac:parameter ac:name="showShapes">false</ac:parameter>
+  <ac:parameter ac:name="dataDisplay">false</ac:parameter>
+  <ac:parameter ac:name="imageFormat">png</ac:parameter>
+  <ac:parameter ac:name="colors">#1f77b4,#ff7f0e,#2ca02c</ac:parameter>
+  <ac:rich-text-body>
+    <table>
+      <tbody>
+        <tr>
+          <th><p>Date</p></th>
+          <th><p>Control</p></th>
+          <th><p>Variation 2</p></th>
+          <th><p>Variation 3</p></th>
+        </tr>
+        <tr>
+          <td><p>2026-01-01</p></td>
+          <td><p>1,076</p></td>
+          <td><p>1,077</p></td>
+          <td><p>1,078</p></td>
+        </tr>
+        <tr>
+          <td><p>2026-01-02</p></td>
+          <td><p>2,076</p></td>
+          <td><p>2,077</p></td>
+          <td><p>2,078</p></td>
+        </tr>
+      </tbody>
+    </table>
+  </ac:rich-text-body>
+</ac:structured-macro></td></tr>
+  </tbody>
+</table>
+  </ac:rich-text-body>
+</ac:structured-macro>
+  </ac:rich-text-body>
+</ac:structured-macro>
+<ac:structured-macro ac:name="ui-expand" ac:macro-id="00000000-0000-0000-0000-000000000000">
+  <ac:parameter ac:name="title">UGT_IOS</ac:parameter>
+  <ac:rich-text-body>
+<p><strong>Monetization Metrics</strong></p>
+<table>
+  <tbody>
+  </tbody>
+</table>
+<p><br /></p>
+<p><strong>Retention Metrics</strong></p>
+<table>
+  <tbody>
+  </tbody>
+</table>
+<p><br /></p>
+<p><strong>Tab View Metrics</strong></p>
+<table>
+  <thead>
+    <tr><th class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left" colspan="2"><p><strong>CA &amp; US</strong></p></th></tr>
+    <tr><th class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>Variation</strong></p></th><th class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>tab</strong></p></th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>Control</strong></p></td><td style="text-align:right"><p>30.25</p></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>Variation 2</strong></p></td><td style="text-align:right"><p>32.25</p></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>diff, %</strong></p></td><td style="text-align:right"><p>-7.50%</p></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>pvalue</strong></p></td><td class="highlight-#ffebe6 confluenceTd" data-highlight-colour="#ffebe6" bgcolor="#ffebe6" style="text-align:right"><p>0.017</p></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>Variation 3</strong></p></td><td style="text-align:right"><p>33.25</p></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>diff, %</strong></p></td><td style="text-align:right"><p>7.50%</p></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>pvalue</strong></p></td><td class="highlight-#e3fcef confluenceTd" data-highlight-colour="#e3fcef" bgcolor="#e3fcef" style="text-align:right"><p>0.014</p></td></tr>
+    <tr><td class="highlight-#eae6ff confluenceTd" data-highlight-colour="#eae6ff" bgcolor="#eae6ff" style="text-align:left"><p><strong>cumulatives</strong></p></td><td style="text-align:right"><ac:structured-macro ac:name="chart">
+  <ac:parameter ac:name="subTitle">p-value</ac:parameter>
+  <ac:parameter ac:name="type">timeSeries</ac:parameter>
+  <ac:parameter ac:name="width">250</ac:parameter>
+  <ac:parameter ac:name="height">125</ac:parameter>
+  <ac:parameter ac:name="legend">true</ac:parameter>
+  <ac:parameter ac:name="dataOrientation">vertical</ac:parameter>
+  <ac:parameter ac:name="timeSeries">true</ac:parameter>
+  <ac:parameter ac:name="timePeriod">Day</ac:parameter>
+  <ac:parameter ac:name="dateFormat">yyyy-MM-dd</ac:parameter>
+  <ac:parameter ac:name="domainAxisTickUnit">1</ac:parameter>
+  <ac:parameter ac:name="domainAxisLabelAngle">45</ac:parameter>
+  <ac:parameter ac:name="dateTickMarkPosition">middle</ac:parameter>
+  <ac:parameter ac:name="showShapes">false</ac:parameter>
+  <ac:parameter ac:name="dataDisplay">false</ac:parameter>
+  <ac:parameter ac:name="imageFormat">png</ac:parameter>
+  <ac:parameter ac:name="rangeAxisLowerBound">0</ac:parameter>
+  <ac:parameter ac:name="rangeAxisTickUnit">0.25</ac:parameter>
+  <ac:parameter ac:name="colors">#1f77b4,#ff7f0e,#ff0000</ac:parameter>
+  <ac:rich-text-body>
+    <table>
+      <tbody>
+        <tr>
+          <th><p>Date</p></th>
+          <th><p>1 vs 2</p></th>
+          <th><p>1 vs 3</p></th>
+          <th><p>α = 0.05</p></th>
+        </tr>
+        <tr>
+          <td><p>2026-01-01</p></td>
+          <td><p>0.0227</p></td>
+          <td><p>0.0196</p></td>
+          <td><p>0.05</p></td>
+        </tr>
+        <tr>
+          <td><p>2026-01-02</p></td>
+          <td><p>0.0172</p></td>
+          <td><p>0.0139</p></td>
+          <td><p>0.05</p></td>
+        </tr>
+      </tbody>
+    </table>
+  </ac:rich-text-body>
+</ac:structured-macro>
+<ac:structured-macro ac:name="chart">
+  <ac:parameter ac:name="subTitle">diff, %</ac:parameter>
+  <ac:parameter ac:name="type">timeSeries</ac:parameter>
+  <ac:parameter ac:name="width">250</ac:parameter>
+  <ac:parameter ac:name="height">125</ac:parameter>
+  <ac:parameter ac:name="legend">true</ac:parameter>
+  <ac:parameter ac:name="dataOrientation">vertical</ac:parameter>
+  <ac:parameter ac:name="timeSeries">true</ac:parameter>
+  <ac:parameter ac:name="timePeriod">Day</ac:parameter>
+  <ac:parameter ac:name="dateFormat">yyyy-MM-dd</ac:parameter>
+  <ac:parameter ac:name="domainAxisTickUnit">1</ac:parameter>
+  <ac:parameter ac:name="domainAxisLabelAngle">45</ac:parameter>
+  <ac:parameter ac:name="dateTickMarkPosition">middle</ac:parameter>
+  <ac:parameter ac:name="showShapes">false</ac:parameter>
+  <ac:parameter ac:name="dataDisplay">false</ac:parameter>
+  <ac:parameter ac:name="imageFormat">png</ac:parameter>
+  <ac:parameter ac:name="colors">#1f77b4,#ff7f0e</ac:parameter>
+  <ac:rich-text-body>
+    <table>
+      <tbody>
+        <tr>
+          <th><p>Date</p></th>
+          <th><p>1 vs 2</p></th>
+          <th><p>1 vs 3</p></th>
+        </tr>
+        <tr>
+          <td><p>2026-01-01</p></td>
+          <td><p>-3.75</p></td>
+          <td><p>3.75</p></td>
+        </tr>
+        <tr>
+          <td><p>2026-01-02</p></td>
+          <td><p>-7.5</p></td>
+          <td><p>7.5</p></td>
+        </tr>
+      </tbody>
+    </table>
+  </ac:rich-text-body>
+</ac:structured-macro></td></tr>
+  </tbody>
+</table>
+<p><br /></p>
+<ac:structured-macro ac:name="ui-expand" ac:macro-id="00000000-0000-0000-0000-000000000000">
+  <ac:parameter ac:name="title">Stats</ac:parameter>
+  <ac:rich-text-body>
+<p><strong>Monetization Stats</strong></p>
+<table>
+  <tbody>
+  </tbody>
+</table>
+<p><br /></p>
+<p><strong>Retention Stats</strong></p>
+<table>
+  <tbody>
+  </tbody>
+</table>
+<p><br /></p>
+<p><strong>Long Tab View Stats</strong></p>
+<table>
+  <tbody>
+  </tbody>
+</table>
+  </ac:rich-text-body>
+</ac:structured-macro>
+  </ac:rich-text-body>
+</ac:structured-macro>
+<ac:structured-macro ac:name="ui-expand" ac:macro-id="00000000-0000-0000-0000-000000000000">
+  <ac:parameter ac:name="title">UG_IOS</ac:parameter>
+  <ac:rich-text-body>
+<p><strong>Monetization Metrics</strong></p>
+<table>
+  <tbody>
+  </tbody>
+</table>
+<p><br /></p>
+<p><strong>Retention Metrics</strong></p>
+<table>
+  <tbody>
+  </tbody>
+</table>
+<p><br /></p>
+<p><strong>Tab View Metrics</strong></p>
+<table>
+  <tbody>
+  </tbody>
+</table>
+<p><br /></p>
+<ac:structured-macro ac:name="ui-expand" ac:macro-id="00000000-0000-0000-0000-000000000000">
+  <ac:parameter ac:name="title">Stats</ac:parameter>
+  <ac:rich-text-body>
+<p><strong>Monetization Stats</strong></p>
+<table>
+  <tbody>
+  </tbody>
+</table>
+<p><br /></p>
+<p><strong>Retention Stats</strong></p>
+<table>
+  <tbody>
+  </tbody>
+</table>
+<p><br /></p>
+<p><strong>Long Tab View Stats</strong></p>
+<table>
+  <tbody>
+  </tbody>
+</table>
+  </ac:rich-text-body>
+</ac:structured-macro>
+  </ac:rich-text-body>
+</ac:structured-macro>
+<h2>Insights</h2>
+  </ac:rich-text-body>
+</ac:structured-macro>
