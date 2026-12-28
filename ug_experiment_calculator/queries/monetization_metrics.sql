@@ -469,12 +469,14 @@ with
             `variation`
     ),
     `expected_revenue_per_user` as (
-        -- One value per member: fact for every purchase except pending clean trials, the model
-        -- (price * conversion) for pending clean trials. Must stay equal, term by term, to
-        -- `expected_revenue` of the final select.
+        -- Two amounts per member, each must stay equal, term by term, to its final select column:
+        -- `revenue_per_user_amt` to `revenue` (fact for every purchase, OTP included),
+        -- `expected_revenue_per_user_amt` to `expected_revenue` (fact, except pending clean trials,
+        -- which are valued by the model: price * conversion).
         select
             `dt`,
             `variation`,
+            ifNotFinite(ifNull(varSamp(`revenue_per_user_amt`), 0), 0) as `revenue_per_user_var`,
             ifNotFinite(ifNull(varSamp(`expected_revenue_per_user_amt`), 0), 0) as `expected_revenue_per_user_var`
         from (
             select
@@ -485,7 +487,11 @@ with
                     coalesce(sumIf(`sta`.`revenue`, `sta`.`subscribed_dt` between `eut`.`exp_start_dt` and `eut`.`exp_start_dt` + {attribution_window_seconds} and `sta`.`charge_dt` between `sta`.`subscribed_dt` and `sta`.`first_charge_expected_dt` + 86400 and not (`sta`.`trial` > 0 and not (toDate(`sta`.`charge_dt`) = toDate(`sta`.`subscribed_dt`)) and `sta`.`is_trial2instant` = 0 and `sta`.`is_web_plan_change` = 0 and `sta`.`is_otp` = 0 and `sta`.`is_access_intro` = 0 and `sta`.`is_trial_outcome_pending` = 1)), 0)
                         - coalesce(sumIf(`sta`.`refund_revenue`, `sta`.`subscribed_dt` between `eut`.`exp_start_dt` and `eut`.`exp_start_dt` + {attribution_window_seconds} and `sta`.`charge_dt` between `sta`.`subscribed_dt` and `sta`.`first_charge_expected_dt` + 86400 and `sta`.`refund_dt` between `sta`.`charge_dt` and `sta`.`charge_dt` + 1209600 and not (`sta`.`trial` > 0 and not (toDate(`sta`.`charge_dt`) = toDate(`sta`.`subscribed_dt`)) and `sta`.`is_trial2instant` = 0 and `sta`.`is_web_plan_change` = 0 and `sta`.`is_otp` = 0 and `sta`.`is_access_intro` = 0 and `sta`.`is_trial_outcome_pending` = 1)), 0)
                         + coalesce(sumIf(`sta`.`expected_trial_net_price` * `sta`.`expected_trial_conversion`, `sta`.`subscribed_dt` between `eut`.`exp_start_dt` and `eut`.`exp_start_dt` + {attribution_window_seconds} and `sta`.`trial` > 0 and not (toDate(`sta`.`charge_dt`) = toDate(`sta`.`subscribed_dt`)) and `sta`.`is_trial2instant` = 0 and `sta`.`is_web_plan_change` = 0 and `sta`.`is_otp` = 0 and `sta`.`is_access_intro` = 0 and `sta`.`is_trial_outcome_pending` = 1), 0)
-                ) as `expected_revenue_per_user_amt`
+                ) as `expected_revenue_per_user_amt`,
+                toFloat64(
+                    coalesce(sumIf(`sta`.`revenue`, `sta`.`subscribed_dt` between `eut`.`exp_start_dt` and `eut`.`exp_start_dt` + {attribution_window_seconds} and `sta`.`charge_dt` between `sta`.`subscribed_dt` and `sta`.`first_charge_expected_dt` + 86400), 0)
+                        - coalesce(sumIf(`sta`.`refund_revenue`, `sta`.`subscribed_dt` between `eut`.`exp_start_dt` and `eut`.`exp_start_dt` + {attribution_window_seconds} and `sta`.`charge_dt` between `sta`.`subscribed_dt` and `sta`.`first_charge_expected_dt` + 86400 and `sta`.`refund_dt` between `sta`.`charge_dt` and `sta`.`charge_dt` + 1209600), 0)
+                ) as `revenue_per_user_amt`
             from
                 `exp_users` as `eut`
             left join
@@ -568,7 +574,7 @@ select
         - coalesce(sumIf(`sta`.`refund_revenue`, `sta`.`subscribed_dt` >= `eut`.`exp_start_dt` and `sta`.`charge_dt` between `sta`.`subscribed_dt` and `sta`.`first_charge_expected_dt` + 86400 and `sta`.`is_otp` = 0 and `sta`.`refund_dt` >= `sta`.`charge_dt`), 0) as `lifetime_revenue`,
     uniqExactIf((`sta`.`subscription_id`, `sta`.`product_id`, toDate(`sta`.`subscribed_dt`)), `sta`.`upgrade_dt` between `eut`.`exp_start_dt` and `eut`.`exp_start_dt` + {attribution_window_seconds}) as `upgrade_cnt`,
     coalesce(sumIf(`sta`.`upgrade_revenue`, `sta`.`upgrade_dt` between `eut`.`exp_start_dt` and `eut`.`exp_start_dt` + {attribution_window_seconds}), 0) as `upgrade_revenue`,
-    ifNotFinite(ifNull(varSamp(if(`sta`.`subscribed_dt` between `eut`.`exp_start_dt` and `eut`.`exp_start_dt` + {attribution_window_seconds} and `sta`.`charge_dt` between `sta`.`subscribed_dt` and `sta`.`first_charge_expected_dt` + 86400 and `sta`.`is_otp` = 0, `sta`.`revenue`, 0) - if(`sta`.`subscribed_dt` between `eut`.`exp_start_dt` and `eut`.`exp_start_dt` + {attribution_window_seconds} and `sta`.`charge_dt` between `sta`.`subscribed_dt` and `sta`.`first_charge_expected_dt` + 86400 and `sta`.`refund_dt` between `sta`.`charge_dt` and `sta`.`charge_dt` + 1209600, `sta`.`refund_revenue`, 0)), 0), 0) as `arpu_var`,
+    any(`epu`.`revenue_per_user_var`) as `arpu_var`,
     ifNotFinite(ifNull(varSamp(if(`sta`.`subscribed_dt` >= `eut`.`exp_start_dt` and `sta`.`charge_dt` between `sta`.`subscribed_dt` and `sta`.`first_charge_expected_dt` + 86400 and `sta`.`is_otp` = 0, `sta`.`lifetime_revenue`, 0) - if(`sta`.`subscribed_dt` >= `eut`.`exp_start_dt` and `sta`.`charge_dt` between `sta`.`subscribed_dt` and `sta`.`first_charge_expected_dt` + 86400 and `sta`.`is_otp` = 0 and `sta`.`refund_dt` >= `sta`.`charge_dt`, `sta`.`refund_revenue`, 0)), 0), 0) as `lifetime_arpu_var`,
     ifNotFinite(ifNull(varSampIf(if(`sta`.`subscribed_dt` between `eut`.`exp_start_dt` and `eut`.`exp_start_dt` + {attribution_window_seconds} and `sta`.`charge_dt` between `sta`.`subscribed_dt` and `sta`.`first_charge_expected_dt` + 86400 and `sta`.`is_otp` = 0, `sta`.`revenue`, 0) - if(`sta`.`subscribed_dt` between `eut`.`exp_start_dt` and `eut`.`exp_start_dt` + {attribution_window_seconds} and `sta`.`charge_dt` between `sta`.`subscribed_dt` and `sta`.`first_charge_expected_dt` + 86400 and `sta`.`refund_dt` between `sta`.`charge_dt` and `sta`.`charge_dt` + 1209600, `sta`.`refund_revenue`, 0), `sta`.`subscribed_dt` between `eut`.`exp_start_dt` and `eut`.`exp_start_dt` + {attribution_window_seconds} and `sta`.`charge_dt` between `sta`.`subscribed_dt` and `sta`.`first_charge_expected_dt` + 86400 and `sta`.`is_otp` = 0), 0), 0) as `arppu_var`,
     uniqExactIf((`sta`.`subscription_id`, `sta`.`product_id`, toDate(`sta`.`subscribed_dt`)), `sta`.`subscribed_dt` between `eut`.`exp_start_dt` and `eut`.`exp_start_dt` + {attribution_window_seconds} and `sta`.`charge_dt` between `sta`.`subscribed_dt` and `sta`.`first_charge_expected_dt` + 86400 and `sta`.`cancel_dt` between `sta`.`charge_dt` and `sta`.`charge_dt` + 1209600) as `cancel_14d_cnt`,
